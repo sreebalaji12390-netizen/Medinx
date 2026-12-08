@@ -1,0 +1,17 @@
+/* ============================================================
+   MEDINEXUS DESIGN SYSTEM — MASTER STYLESHEET ENTRYPOINT
+   ============================================================ */
+
+@import './variables.css';
+@import './reset.css';
+@import './typography.css';
+@import './global.css';
+@import './components.css';
+@import './navbar.css';
+@import './sidebar.css';
+@import './cards.css';
+@import './forms.css';
+@import './modals.css';
+@import './toast.css';
+@import './animations.css';
+@import './responsive.css';

@@ -1,0 +1,176 @@
+/* ============================================================
+   MEDINEXUS DESIGN SYSTEM — TOAST NOTIFICATIONS
+   ============================================================ */
+
+.toast-container {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  pointer-events: none;
+  max-width: 420px;
+  width: calc(100% - 48px);
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: rgba(13, 27, 42, 0.94);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--surface-glass-border);
+  box-shadow: var(--shadow-xl);
+  color: var(--text-primary);
+  animation: toastSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.toast.toast-hiding {
+  opacity: 0;
+  transform: translateX(30px);
+}
+
+.toast-icon-box {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.toast-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.toast-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.toast-message {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  line-height: var(--leading-normal);
+}
+
+.toast-close-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.toast-close-btn:hover {
+  color: var(--text-primary);
+}
+
+/* Toast Variants */
+.toast-success {
+  border-color: rgba(37, 214, 149, 0.4);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), var(--shadow-glow-mint);
+}
+.toast-success .toast-icon-box {
+  background: var(--status-success-bg);
+  color: var(--status-success);
+}
+
+.toast-danger {
+  border-color: rgba(255, 92, 122, 0.4);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 92, 122, 0.25);
+}
+.toast-danger .toast-icon-box {
+  background: var(--status-danger-bg);
+  color: var(--status-danger);
+}
+
+.toast-warning {
+  border-color: rgba(255, 200, 87, 0.4);
+}
+.toast-warning .toast-icon-box {
+  background: var(--status-warning-bg);
+  color: var(--status-warning);
+}
+
+.toast-info {
+  border-color: rgba(79, 140, 255, 0.4);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), var(--shadow-glow-blue);
+}
+.toast-info .toast-icon-box {
+  background: rgba(79, 140, 255, 0.15);
+  color: var(--accent-primary);
+}
+
+/* Progress bar along bottom of toast */
+.toast-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--accent-gradient);
+  width: 100%;
+  transform-origin: left;
+}
+
+/* ============================================================
+   APPT-TOAST — Bottom-center toast used by appointments &
+   health timeline pages
+   ============================================================ */
+.appt-toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--bg-surface-elevated, #0D1B2A);
+  border-radius: 12px;
+  padding: 13px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.84rem;
+  color: var(--text-primary, #E2F4FF);
+  box-shadow: 0 8px 36px rgba(0, 0, 0, 0.45);
+  z-index: 2000;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s;
+  opacity: 0;
+  white-space: nowrap;
+  max-width: calc(100vw - 40px);
+  pointer-events: none;
+}
+
+.appt-toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.appt-toast.success { border: 1px solid rgba(34, 211, 166, 0.4); }
+.appt-toast.info    { border: 1px solid rgba(0, 217, 255, 0.4); }
+.appt-toast.warning { border: 1px solid rgba(255, 184, 36, 0.4); }
+
+.appt-toast-icon.success { color: var(--status-success, #22D3A6); display: flex; }
+.appt-toast-icon.info    { color: var(--accent-cyan, #00D9FF); display: flex; }
+.appt-toast-icon.warning { color: var(--status-warning, #FFB824); display: flex; }

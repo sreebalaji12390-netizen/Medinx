@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Appointments — Manage your upcoming, past and scheduled healthcare appointments on Medinexus.">
+  <meta name="theme-color" content="#030914">
+  <title>Appointments | Medinexus — Smart Doctor Connect</title>
+
+  <!-- Instant Flash-Free Theme Initialization -->
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('medinexus-theme') || 'dark';
+        if (t === 'system') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/pages/patient.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/modals.css">
+  <link rel="stylesheet" href="css/toast.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/pages/appointments.css">
+</head>
+<body>
+
+  <!-- ============================================================ SIDEBAR ============================================================ -->
+  <aside class="app-sidebar" id="app-sidebar" aria-label="Patient Portal Navigation">
+    <button type="button" class="sidebar-close-btn" id="btn-sidebar-close" aria-label="Close navigation drawer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+
+    <div class="sidebar-top">
+      <a href="patient-dashboard.html" class="sidebar-brand" aria-label="Medinexus Dashboard Home">
+        <div class="sidebar-logo-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"></path><circle cx="12" cy="12" r="3" fill="#030712" stroke="none"></circle></svg>
+        </div>
+        <div class="sidebar-brand-text">
+          <span class="sidebar-brand-title">MEDINEXUS</span>
+          <span class="sidebar-brand-subtitle">Smart Doctor Connect</span>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav-section" aria-label="Main Menu">
+        <span class="sidebar-nav-label">Clinical Core</span>
+
+        <a href="patient-dashboard.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span>Dashboard</span>
+          </div>
+        </a>
+
+        <a href="ai-assistant.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path><line x1="8" y1="16" x2="8.01" y2="16"></line><line x1="16" y1="16" x2="16.01" y2="16"></line></svg>
+            <span>Medinexus AI</span>
+          </div>
+        </a>
+
+        <a href="doctors.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <span>Find a Doctor</span>
+          </div>
+        </a>
+
+        <a href="appointments.html" class="sidebar-nav-item active" aria-current="page">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <span>Appointments</span>
+          </div>
+        </a>
+
+        <a href="health-timeline.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+            <span>Health Records</span>
+          </div>
+        </a>
+
+        <span class="sidebar-nav-label" style="margin-top:12px;">Care Services</span>
+
+        <a href="prescriptions.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 20.5L3.5 13.5C1.5 11.5 1.5 8.5 3.5 6.5C5.5 4.5 8.5 4.5 10.5 6.5L17.5 13.5C19.5 15.5 19.5 18.5 17.5 20.5C15.5 22.5 12.5 22.5 10.5 20.5Z"></path><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"></line></svg>
+            <span>Prescriptions</span>
+          </div>
+        </a>
+
+        <a href="lab-reports.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.31M14 2v7.31M8.5 2h7M14 9.3a6.5 6.5 0 1 1-4 0"></path></svg>
+            <span>Lab Reports</span>
+          </div>
+        </a>
+
+        <a href="telemedicine.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+            <span>Telemedicine</span>
+          </div>
+        </a>
+
+        <a href="notifications.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span>Notifications</span>
+          </div>
+          <span class="sidebar-nav-badge">1</span>
+        </a>
+
+        <a href="patient-profile.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span>Profile</span>
+          </div>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="settings.html" class="sidebar-nav-item">
+        <div class="sidebar-nav-item-content">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>Settings</span>
+        </div>
+      </a>
+      <button type="button" class="sidebar-nav-item sidebar-btn-logout btn-logout-trigger">
+        <div class="sidebar-nav-item-content">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <span>Logout</span>
+        </div>
+      </button>
+    </div>
+  </aside>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+  <!-- ============================================================ MAIN LAYOUT ============================================================ -->
+  <div class="patient-dashboard-layout">
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+      <div class="header-left">
+        <button type="button" class="hamburger-mobile-btn" id="btn-hamburger-menu" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="header-greeting-group">
+          <h1 class="header-greeting-title" style="font-size:1.1rem;">Appointments</h1>
+          <p class="header-greeting-sub">Manage your upcoming and past healthcare appointments</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="header-notif-wrapper">
+          <button type="button" class="header-notif-btn" id="btn-header-notif" aria-label="View notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span class="notif-pulse-dot" aria-hidden="true"></span>
+          </button>
+          <div class="header-notif-dropdown" id="header-notif-dropdown" role="menu">
+            <div class="notif-dropdown-header">
+              <h4>Notifications (1 New)</h4>
+              <a href="notifications.html" style="font-size:11px; color:var(--accent-cyan);">View All</a>
+            </div>
+            <a href="telemedicine.html?id=apt_001" class="notif-dropdown-item">
+              <strong>Consultation Starting Soon</strong>
+              <span>Your video call with Dr. Sarah Wilson starts in 1 hour (10:30 AM).</span>
+            </a>
+          </div>
+        </div>
+        <a href="patient-profile.html" class="header-user-badge" aria-label="Patient Profile">
+          <div class="header-avatar-circle" aria-hidden="true">
+            <span>AJ</span>
+            <span class="header-avatar-online" title="Active"></span>
+          </div>
+          <div class="header-user-info">
+            <span class="header-user-name" id="header-badge-name">Alex Johnson</span>
+            <span class="header-user-id" id="header-badge-id">MN-10284</span>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <!-- ============================================================ MAIN CONTENT ============================================================ -->
+    <main class="appointments-main" id="appointments-main" role="main">
+
+      <!-- PAGE HEADER -->
+      <div class="appt-page-header">
+        <div class="appt-page-title-group">
+          <div class="appt-page-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          </div>
+          <div>
+            <h2 class="appt-page-title">Appointments</h2>
+            <p class="appt-page-subtitle">View, manage and book your healthcare consultations.</p>
+          </div>
+        </div>
+        <button type="button" class="btn-book-new" id="btn-book-new-appt" aria-label="Book a new appointment">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          Book New Appointment
+        </button>
+      </div>
+
+      <!-- SUMMARY CARDS -->
+      <div class="appt-summary-row" role="region" aria-label="Appointment statistics">
+        <div class="appt-summary-card">
+          <div class="appt-summary-icon cyan" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          </div>
+          <div class="appt-summary-info">
+            <div class="label">Upcoming</div>
+            <div class="count" id="count-upcoming">4</div>
+          </div>
+        </div>
+        <div class="appt-summary-card">
+          <div class="appt-summary-icon amber" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </div>
+          <div class="appt-summary-info">
+            <div class="label">Today</div>
+            <div class="count" id="count-today">1</div>
+          </div>
+        </div>
+        <div class="appt-summary-card">
+          <div class="appt-summary-icon green" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <div class="appt-summary-info">
+            <div class="label">Completed</div>
+            <div class="count" id="count-completed">4</div>
+          </div>
+        </div>
+        <div class="appt-summary-card">
+          <div class="appt-summary-icon rose" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+          </div>
+          <div class="appt-summary-info">
+            <div class="label">Cancelled</div>
+            <div class="count" id="count-cancelled">1</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOOLBAR -->
+      <div class="appt-toolbar" role="search" aria-label="Search and filter appointments">
+        <div class="appt-search-bar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <label for="appt-search-input" class="sr-only">Search appointments</label>
+          <input type="text" id="appt-search-input" class="appt-search-input" placeholder="Search appointments, doctors or specialties..." autocomplete="off" aria-label="Search appointments, doctors or specialties">
+        </div>
+        <div class="appt-filter-tabs" role="tablist" aria-label="Filter by status">
+          <button class="filter-tab active" data-filter="all"      role="tab" aria-selected="true">All</button>
+          <button class="filter-tab"        data-filter="upcoming" role="tab" aria-selected="false">Upcoming</button>
+          <button class="filter-tab"        data-filter="pending"  role="tab" aria-selected="false">Pending</button>
+          <button class="filter-tab"        data-filter="cancelled" role="tab" aria-selected="false">Cancelled</button>
+        </div>
+        <div class="appt-extra-filters">
+          <label for="filter-consult" class="sr-only">Filter by consultation type</label>
+          <select id="filter-consult" class="appt-filter-select" aria-label="Filter by consultation type">
+            <option value="">All Types</option>
+            <option value="video">Video</option>
+            <option value="inperson">In-Person</option>
+          </select>
+          <label for="filter-date" class="sr-only">Filter by date</label>
+          <select id="filter-date" class="appt-filter-select" aria-label="Filter by date">
+            <option value="">Any Date</option>
+            <option value="today">Today</option>
+            <option value="week">This Week</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- UPCOMING APPOINTMENTS SECTION -->
+      <section aria-labelledby="upcoming-heading">
+        <div class="appt-section-header">
+          <h3 class="appt-section-title" id="upcoming-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            Upcoming Appointments
+            <span class="appt-count-badge" id="upcoming-count" aria-live="polite">4</span>
+          </h3>
+        </div>
+
+        <div class="appt-cards-list" id="upcoming-list" role="list" aria-label="Upcoming appointments list">
+          <!-- Rendered by appointments.js -->
+        </div>
+
+        <div class="appt-empty-state" id="upcoming-empty" role="status" aria-live="polite">
+          <div class="appt-empty-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          </div>
+          <p class="appt-empty-title">No Appointments Found</p>
+          <p class="appt-empty-desc">Try adjusting your filters or book a new appointment.</p>
+          <button type="button" class="btn-book-new" id="btn-book-empty" style="margin-top:8px;">+ Book Appointment</button>
+        </div>
+      </section>
+
+      <div class="appt-section-divider" aria-hidden="true"></div>
+
+      <!-- PAST APPOINTMENTS SECTION -->
+      <section aria-labelledby="past-heading">
+        <div class="appt-section-header">
+          <h3 class="appt-section-title" id="past-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 9 15"></polyline></svg>
+            Past Appointments
+          </h3>
+        </div>
+        <div class="past-appt-grid" id="past-grid" role="list" aria-label="Past appointments list">
+          <!-- Rendered by appointments.js -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ============================================================ MODALS ============================================================ -->
+
+  <!-- JOIN CONSULTATION -->
+  <div class="appt-modal-backdrop" id="modal-join-backdrop" role="dialog" aria-modal="true" aria-label="Join Consultation" aria-hidden="true">
+    <div class="appt-modal" style="max-width:480px;">
+      <div class="appt-modal-header">
+        <h2 class="appt-modal-title">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg>
+          Join Video Consultation
+        </h2>
+        <button type="button" class="appt-modal-close" id="modal-join-close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
+      <div class="appt-modal-body" style="padding-bottom:26px;">
+        <div class="join-room-content">
+          <div class="join-room-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg>
+          </div>
+          <h3 class="join-room-title">Consultation Room Ready</h3>
+          <p class="join-room-desc">Your secure video session with <strong id="join-doctor-name">Dr. Sarah Wilson</strong> is ready. Please ensure your camera and microphone are enabled.</p>
+          <div class="join-room-meta">
+            <div class="join-meta-item"><span class="jm-label">Date</span><span class="jm-value" id="join-apt-date">Aug 30, 2026</span></div>
+            <div class="join-meta-item"><span class="jm-label">Time</span><span class="jm-value" id="join-apt-time">10:30 AM</span></div>
+            <div class="join-meta-item"><span class="jm-label">Duration</span><span class="jm-value" id="join-apt-dur">30 mins</span></div>
+          </div>
+          <a href="telemedicine.html?id=apt_001" id="btn-join-now" class="btn-join-now">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg>
+            Join Now
+          </a>
+          <p style="font-size:0.72rem; color:var(--text-muted); margin-top:14px;">Demo mode — simulates a real telemedicine session.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW DETAILS -->
+  <div class="appt-modal-backdrop" id="modal-details-backdrop" role="dialog" aria-modal="true" aria-label="Appointment Details" aria-hidden="true">
+    <div class="appt-modal">
+      <div class="appt-modal-header">
+        <h2 class="appt-modal-title">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          Appointment Details
+        </h2>
+        <button type="button" class="appt-modal-close" id="modal-details-close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
+      <div class="appt-modal-body">
+        <div class="details-info-grid">
+          <div class="details-info-item"><div class="dlabel">Doctor</div><div class="dvalue" id="detail-doctor-name">—</div></div>
+          <div class="details-info-item"><div class="dlabel">Specialty</div><div class="dvalue" id="detail-specialty">—</div></div>
+          <div class="details-info-item"><div class="dlabel">Date</div><div class="dvalue" id="detail-date">—</div></div>
+          <div class="details-info-item"><div class="dlabel">Time</div><div class="dvalue" id="detail-time">—</div></div>
+          <div class="details-info-item"><div class="dlabel">Duration</div><div class="dvalue" id="detail-duration">—</div></div>
+          <div class="details-info-item"><div class="dlabel">Consultation</div><div class="dvalue" id="detail-consult">—</div></div>
+          <div class="details-info-item full"><div class="dlabel">Clinic / Hospital</div><div class="dvalue" id="detail-hospital">—</div></div>
+          <div class="details-info-item"><div class="dlabel">Appointment ID</div><div class="dvalue" id="detail-apt-id">—</div></div>
+          <div class="details-info-item"><div class="dlabel">Patient</div><div class="dvalue" id="detail-patient">—</div></div>
+          <div class="details-info-item"><div class="dlabel">Status</div><div class="dvalue"><span class="appt-status-badge confirmed" id="detail-status">—</span></div></div>
+          <div class="details-info-item full"><div class="dlabel">Doctor Instructions</div><div class="dvalue" id="detail-instructions" style="font-size:0.82rem;font-weight:400;color:var(--text-secondary);line-height:1.5;">—</div></div>
+        </div>
+      </div>
+      <div class="appt-modal-footer">
+        <button type="button" class="btn-modal-secondary" id="modal-details-close-footer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESCHEDULE -->
+  <div class="appt-modal-backdrop" id="modal-reschedule-backdrop" role="dialog" aria-modal="true" aria-label="Reschedule Appointment" aria-hidden="true">
+    <div class="appt-modal">
+      <div class="appt-modal-header">
+        <h2 class="appt-modal-title">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          Reschedule Appointment
+        </h2>
+        <button type="button" class="appt-modal-close" id="modal-reschedule-close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
+      <div class="appt-modal-body">
+        <p id="reschedule-doctor-label" style="font-size:0.85rem;color:var(--text-secondary);margin:0 0 18px;font-weight:600;">Rescheduling appointment</p>
+        <div class="appt-form-group">
+          <label for="reschedule-date" class="appt-form-label">Select New Date</label>
+          <input type="date" id="reschedule-date" class="appt-form-input" aria-label="Select new date">
+        </div>
+        <div class="appt-form-group">
+          <label class="appt-form-label">Select Time Slot</label>
+          <div class="slot-grid" id="reschedule-slot-grid" role="group" aria-label="Available time slots"></div>
+        </div>
+      </div>
+      <div class="appt-modal-footer">
+        <button type="button" class="btn-modal-secondary" id="btn-reschedule-cancel">Cancel</button>
+        <button type="button" class="btn-modal-primary"   id="btn-reschedule-confirm">Confirm Reschedule</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CANCEL CONFIRMATION -->
+  <div class="appt-modal-backdrop" id="modal-cancel-backdrop" role="dialog" aria-modal="true" aria-label="Cancel Appointment" aria-hidden="true">
+    <div class="appt-modal" style="max-width:440px;">
+      <div class="appt-modal-header">
+        <h2 class="appt-modal-title">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--status-danger)" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+          Cancel Appointment
+        </h2>
+        <button type="button" class="appt-modal-close" id="modal-cancel-close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
+      <div class="appt-modal-body" style="padding-bottom:20px;">
+        <div class="cancel-confirm-content">
+          <div class="cancel-warn-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          </div>
+          <h3 class="cancel-confirm-title">Cancel this appointment?</h3>
+          <p class="cancel-confirm-desc">Are you sure you want to cancel your appointment with <strong id="cancel-doctor-name">the doctor</strong>?</p>
+          <p class="cancel-confirm-meta" id="cancel-apt-date"></p>
+          <p class="cancel-confirm-meta" style="margin-top:8px;">This action cannot be undone. You can book a new appointment anytime.</p>
+        </div>
+      </div>
+      <div class="appt-modal-footer">
+        <button type="button" class="btn-modal-secondary" id="btn-keep-appt">Keep Appointment</button>
+        <button type="button" class="btn-modal-danger"    id="btn-confirm-cancel">Cancel Appointment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOK NEW APPOINTMENT -->
+  <div class="appt-modal-backdrop" id="modal-book-backdrop" role="dialog" aria-modal="true" aria-label="Book New Appointment" aria-hidden="true">
+    <div class="appt-modal" style="max-width:600px;">
+      <div class="appt-modal-header">
+        <h2 class="appt-modal-title">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          Book New Appointment
+        </h2>
+        <button type="button" class="appt-modal-close" id="modal-book-close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
+      <div class="appt-modal-body">
+        <div class="appt-form-row">
+          <div class="appt-form-group">
+            <label for="book-doctor" class="appt-form-label">Select Doctor</label>
+            <select id="book-doctor" class="appt-form-select" aria-label="Select a doctor">
+              <option value="">Choose Doctor</option>
+              <option value="doc_001">Dr. Sarah Wilson — Cardiologist</option>
+              <option value="doc_002">Dr. Michael Chen — Neurologist</option>
+              <option value="doc_003">Dr. Emily Carter — Dermatologist</option>
+              <option value="doc_004">Dr. James Anderson — Orthopedist</option>
+              <option value="doc_005">Dr. Priya Sharma — General Medicine</option>
+              <option value="doc_006">Dr. David Lee — Pediatrician</option>
+              <option value="doc_007">Dr. Rachel Foster — Neurologist</option>
+              <option value="doc_008">Dr. Omar Hassan — Cardiologist</option>
+            </select>
+          </div>
+          <div class="appt-form-group">
+            <label for="book-consult" class="appt-form-label">Consultation Type</label>
+            <select id="book-consult" class="appt-form-select" aria-label="Select consultation type">
+              <option value="">Select Type</option>
+              <option value="video">Video Consultation</option>
+              <option value="inperson">In-Person Visit</option>
+            </select>
+          </div>
+        </div>
+        <div class="appt-form-group">
+          <label for="book-date-display" class="appt-form-label">Preferred Date</label>
+          <div class="custom-datepicker-trigger" id="btn-open-calendar" role="button" tabindex="0" aria-label="Choose Preferred Date" aria-haspopup="dialog">
+            <div class="datepicker-trigger-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="datepicker-cal-icon" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span id="book-date-display" class="datepicker-display-text placeholder">Select consultation date</span>
+            </div>
+            <span class="datepicker-trigger-btn" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </div>
+          <!-- Hidden input preserves existing form validation & retrieval code seamlessly -->
+          <input type="hidden" id="book-date" name="book-date" value="">
+        </div>
+        <div class="appt-form-group">
+          <label class="appt-form-label">Select Time Slot</label>
+          <div class="slot-grid" id="book-slot-grid" role="group" aria-label="Available time slots"></div>
+        </div>
+        <div class="appt-form-group">
+          <label for="book-reason" class="appt-form-label">Reason for Visit</label>
+          <input type="text" id="book-reason" class="appt-form-input" placeholder="e.g. Routine checkup, chest pain, follow-up..." aria-label="Reason for visit">
+        </div>
+        <div class="appt-form-group">
+          <label for="book-notes" class="appt-form-label">Additional Notes (Optional)</label>
+          <textarea id="book-notes" class="appt-form-textarea" placeholder="Any additional information for your doctor..." aria-label="Additional notes"></textarea>
+        </div>
+      </div>
+      <div class="appt-modal-footer">
+        <button type="button" class="btn-modal-secondary" id="btn-book-modal-cancel">Cancel</button>
+        <button type="button" class="btn-modal-primary"   id="btn-book-modal-confirm">Confirm Appointment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. CUSTOM APPOINTMENT BOOKING CALENDAR MODAL -->
+  <div class="appt-modal-backdrop" id="modal-calendar-backdrop" role="dialog" aria-modal="true" aria-label="Select Consultation Date" aria-hidden="true" style="z-index: 1250;">
+    <div class="appt-modal cal-modal-panel">
+      <!-- Calendar Header -->
+      <div class="cal-header">
+        <div class="cal-title-wrap">
+          <div class="cal-title-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </div>
+          <div>
+            <h2 class="cal-heading">Preferred Date</h2>
+            <span class="cal-subheading">Select your consultation day</span>
+          </div>
+        </div>
+        <button type="button" class="cal-close-btn" id="modal-cal-close" aria-label="Close calendar" title="Close calendar">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="cal-body">
+        <!-- Quick Select Options -->
+        <div class="cal-quick-row" role="group" aria-label="Quick date selection shortcuts">
+          <span class="cal-quick-label">Quick Pick:</span>
+          <button type="button" class="cal-chip" data-quick="today">Today</button>
+          <button type="button" class="cal-chip" data-quick="tomorrow">Tomorrow</button>
+          <button type="button" class="cal-chip" data-quick="this-week">This Week</button>
+          <button type="button" class="cal-chip" data-quick="next-week">Next Week</button>
+        </div>
+
+        <!-- Month Navigation Bar -->
+        <div class="cal-nav-bar">
+          <button type="button" class="cal-nav-btn" id="cal-btn-prev" aria-label="Previous month">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <div class="cal-month-display">
+            <span class="cal-month-text" id="cal-month-title">August 2026</span>
+            <button type="button" class="cal-today-badge" id="cal-btn-jump-today" title="Jump to current month">Current</button>
+          </div>
+          <button type="button" class="cal-nav-btn" id="cal-btn-next" aria-label="Next month">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+
+        <!-- 7-Column Days Header -->
+        <div class="cal-weekdays-grid" aria-hidden="true">
+          <span>SUN</span>
+          <span>MON</span>
+          <span>TUE</span>
+          <span>WED</span>
+          <span>THU</span>
+          <span>FRI</span>
+          <span>SAT</span>
+        </div>
+
+        <!-- Dynamic Date Cells Grid -->
+        <div class="cal-days-grid" id="cal-days-container" role="grid" aria-label="Calendar month days">
+          <!-- Rendered dynamically by appointments.js -->
+        </div>
+
+        <!-- Calendar Legend -->
+        <div class="cal-legend-row" aria-hidden="true">
+          <div class="cal-legend-item">
+            <span class="cal-legend-dot avail"></span>
+            <span>Available</span>
+          </div>
+          <div class="cal-legend-item">
+            <span class="cal-legend-dot today"></span>
+            <span>Today</span>
+          </div>
+          <div class="cal-legend-item">
+            <span class="cal-legend-dot selected"></span>
+            <span>Selected</span>
+          </div>
+        </div>
+
+        <!-- Selected Date Details Summary -->
+        <div class="cal-selected-preview" id="cal-selected-preview">
+          <div class="cal-preview-badge">SELECTED DATE</div>
+          <div class="cal-preview-main">
+            <div class="cal-preview-date-text" id="cal-preview-date-text">Select a date</div>
+            <div class="cal-preview-day-text" id="cal-preview-day-text">No date selected yet</div>
+          </div>
+          <div class="cal-preview-status" id="cal-preview-status">
+            <span class="status-dot-indicator pulse" style="background:var(--status-success);" aria-hidden="true"></span>
+            <span>• Available for Consultation</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calendar Footer -->
+      <div class="cal-footer">
+        <button type="button" class="btn-modal-secondary" id="cal-btn-cancel">Cancel</button>
+        <button type="button" class="btn-modal-primary" id="cal-btn-confirm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Confirm Date
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  </style>
+
+  <script type="module" src="js/patient/appointments.js"></script>
+
+  <script>
+    // Extra close wiring (non-module context)
+    document.addEventListener('DOMContentLoaded', function() {
+      var df = document.getElementById('modal-details-close-footer');
+      if (df) df.addEventListener('click', function() {
+        document.getElementById('modal-details-backdrop').classList.remove('open');
+        document.body.style.overflow = '';
+      });
+      var be = document.getElementById('btn-book-empty');
+      if (be) be.addEventListener('click', function() {
+        document.getElementById('btn-book-new-appt').click();
+      });
+    });
+  </script>
+
+</body>
+</html>

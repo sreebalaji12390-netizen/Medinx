@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Prescriptions & Lab Reports — Manage your medications, prescriptions, and laboratory reports securely on Medinexus.">
+  <meta name="theme-color" content="#030914">
+  <title>Prescriptions & Lab Reports | Medinexus — Smart Doctor Connect</title>
+
+  <!-- Instant Flash-Free Theme Initialization -->
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('medinexus-theme') || 'dark';
+        if (t === 'system') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/pages/patient.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/modals.css">
+  <link rel="stylesheet" href="css/toast.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/pages/prescriptions.css">
+</head>
+<body>
+
+  <!-- ============================================================ SIDEBAR ============================================================ -->
+  <aside class="app-sidebar" id="app-sidebar" aria-label="Patient Portal Navigation">
+    <button type="button" class="sidebar-close-btn" id="btn-sidebar-close" aria-label="Close navigation drawer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+
+    <div class="sidebar-top">
+      <a href="patient-dashboard.html" class="sidebar-brand" aria-label="Medinexus Dashboard Home">
+        <div class="sidebar-logo-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"></path><circle cx="12" cy="12" r="3" fill="#030712" stroke="none"></circle></svg>
+        </div>
+        <div class="sidebar-brand-text">
+          <span class="sidebar-brand-title">MEDINEXUS</span>
+          <span class="sidebar-brand-subtitle">Smart Doctor Connect</span>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav-section" aria-label="Main Menu">
+        <span class="sidebar-nav-label">Clinical Core</span>
+
+        <a href="patient-dashboard.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span>Dashboard</span>
+          </div>
+        </a>
+
+        <a href="ai-assistant.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path><line x1="8" y1="16" x2="8.01" y2="16"></line><line x1="16" y1="16" x2="16.01" y2="16"></line></svg>
+            <span>Medinexus AI</span>
+          </div>
+        </a>
+
+        <a href="doctors.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <span>Find a Doctor</span>
+          </div>
+        </a>
+
+        <a href="appointments.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <span>Appointments</span>
+          </div>
+        </a>
+
+        <a href="health-timeline.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+            <span>Health Records</span>
+          </div>
+        </a>
+
+        <span class="sidebar-nav-label" style="margin-top:12px;">Care Services</span>
+
+        <a href="prescriptions.html" class="sidebar-nav-item active" aria-current="page">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 20.5L3.5 13.5C1.5 11.5 1.5 8.5 3.5 6.5C5.5 4.5 8.5 4.5 10.5 6.5L17.5 13.5C19.5 15.5 19.5 18.5 17.5 20.5C15.5 22.5 12.5 22.5 10.5 20.5Z"></path><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"></line></svg>
+            <span>Prescriptions</span>
+          </div>
+        </a>
+
+        <a href="lab-reports.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.31M14 2v7.31M8.5 2h7M14 9.3a6.5 6.5 0 1 1-4 0"></path></svg>
+            <span>Lab Reports</span>
+          </div>
+        </a>
+
+        <a href="telemedicine.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+            <span>Telemedicine</span>
+          </div>
+        </a>
+
+        <a href="notifications.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span>Notifications</span>
+          </div>
+          <span class="sidebar-nav-badge">1</span>
+        </a>
+
+        <a href="patient-profile.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span>Profile</span>
+          </div>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="settings.html" class="sidebar-nav-item">
+        <div class="sidebar-nav-item-content">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>Settings</span>
+        </div>
+      </a>
+      <button type="button" class="sidebar-nav-item sidebar-btn-logout btn-logout-trigger">
+        <div class="sidebar-nav-item-content">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <span>Logout</span>
+        </div>
+      </button>
+    </div>
+  </aside>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+  <!-- ============================================================ MAIN LAYOUT ============================================================ -->
+  <div class="patient-dashboard-layout">
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+      <div class="header-left">
+        <button type="button" class="hamburger-mobile-btn" id="btn-hamburger-menu" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="header-greeting-group">
+          <h1 class="header-greeting-title" style="font-size:1.1rem;">Prescriptions & Lab Reports</h1>
+          <p class="header-greeting-sub">Manage medications and diagnostic records securely.</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="header-notif-wrapper">
+          <button type="button" class="header-notif-btn" id="btn-header-notif" aria-label="View notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span class="notif-pulse-dot" aria-hidden="true"></span>
+          </button>
+          <div class="header-notif-dropdown" id="header-notif-dropdown" role="menu">
+            <div class="notif-dropdown-header">
+              <h4>Notifications (1 New)</h4>
+              <a href="notifications.html" style="font-size:11px; color:var(--accent-cyan);">View All</a>
+            </div>
+            <a href="telemedicine.html?id=apt_001" class="notif-dropdown-item">
+              <strong>Consultation Starting Soon</strong>
+              <span>Your video call with Dr. Sarah Wilson starts in 1 hour (10:30 AM).</span>
+            </a>
+          </div>
+        </div>
+        <a href="patient-profile.html" class="header-user-badge" aria-label="Patient Profile">
+          <div class="header-avatar-circle" aria-hidden="true">
+            <span>AJ</span>
+            <span class="header-avatar-online" title="Active"></span>
+          </div>
+          <div class="header-user-info">
+            <span class="header-user-name" id="header-badge-name">Alex Johnson</span>
+            <span class="header-user-id" id="header-badge-id">MN-10284</span>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <!-- ============================================================ MAIN CONTENT ============================================================ -->
+    <main class="rx-main" id="rx-main" role="main">
+
+      <!-- 1. PAGE HEADER -->
+      <div class="rx-page-header">
+        <div class="rx-page-title-group">
+          <div class="rx-page-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.5 20.5L3.5 13.5C1.5 11.5 1.5 8.5 3.5 6.5C5.5 4.5 8.5 4.5 10.5 6.5L17.5 13.5C19.5 15.5 19.5 18.5 17.5 20.5C15.5 22.5 12.5 22.5 10.5 20.5Z"/>
+              <line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="rx-page-title">Prescriptions &amp; Lab Reports</h2>
+            <p class="rx-page-subtitle">Manage your medications, prescriptions, and laboratory reports in one secure place.</p>
+          </div>
+        </div>
+        <div class="rx-status-pill" title="All records synchronized">
+          <span class="rx-status-dot" aria-hidden="true"></span>
+          <span>Your records are up to date</span>
+        </div>
+      </div>
+
+      <!-- 2. DEMO DATA NOTICE -->
+      <div class="rx-demo-badge" role="note">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        <span>⚠ Demo Data — All prescriptions and lab reports below are sample records for demonstration purposes only. No real patient data is represented.</span>
+      </div>
+
+      <!-- 3. QUICK SUMMARY STRIP -->
+      <section class="rx-summary-strip" aria-label="Health Records Quick Summary">
+        <div class="rx-summary-card">
+          <div class="rx-summary-icon purple" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.5 20.5L3.5 13.5C1.5 11.5 1.5 8.5 3.5 6.5C5.5 4.5 8.5 4.5 10.5 6.5L17.5 13.5C19.5 15.5 19.5 18.5 17.5 20.5C15.5 22.5 12.5 22.5 10.5 20.5Z"/><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/></svg>
+          </div>
+          <div>
+            <div class="rx-summary-label">Active Prescriptions</div>
+            <div class="rx-summary-value" id="rx-stat-active">3</div>
+            <div class="rx-summary-desc">Medications currently active</div>
+          </div>
+        </div>
+        <div class="rx-summary-card">
+          <div class="rx-summary-icon cyan" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v7.31M14 2v7.31M8.5 2h7M14 9.3a6.5 6.5 0 1 1-4 0"/></svg>
+          </div>
+          <div>
+            <div class="rx-summary-label">Lab Reports</div>
+            <div class="rx-summary-value" id="rx-stat-lab">5</div>
+            <div class="rx-summary-desc">Diagnostic reports on file</div>
+          </div>
+        </div>
+        <div class="rx-summary-card">
+          <div class="rx-summary-icon amber" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <div>
+            <div class="rx-summary-label">Documents Available</div>
+            <div class="rx-summary-value" id="rx-stat-docs">2</div>
+            <div class="rx-summary-desc">Clinical documents ready</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ SECTION 1: PRESCRIPTIONS ============================================================ -->
+      <section aria-label="Active Prescriptions">
+        <div class="rx-section-header">
+          <h2 class="rx-section-title">
+            <div class="rx-section-icon purple" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.5 20.5L3.5 13.5C1.5 11.5 1.5 8.5 3.5 6.5C5.5 4.5 8.5 4.5 10.5 6.5L17.5 13.5C19.5 15.5 19.5 18.5 17.5 20.5C15.5 22.5 12.5 22.5 10.5 20.5Z"/><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/></svg>
+            </div>
+            Active Prescriptions
+            <span class="rx-count-badge" id="rx-count-badge">4</span>
+          </h2>
+        </div>
+
+        <!-- Prescription Toolbar -->
+        <div class="rx-toolbar" role="search" aria-label="Filter prescriptions">
+          <div class="rx-search-bar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input
+              type="search"
+              class="rx-search-input"
+              id="rx-search-input"
+              placeholder="Search medicine, doctor, category…"
+              aria-label="Search prescriptions"
+              autocomplete="off"
+            >
+            <button type="button" id="rx-search-clear" class="timeline-search-clear" aria-label="Clear prescription search" style="display:flex; align-items:center; background:none; border:none; color:var(--text-muted); cursor:pointer; opacity:0; pointer-events:none; transition:opacity 0.2s;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          </div>
+
+          <select class="rx-filter-select" id="rx-status-filter" aria-label="Filter by status">
+            <option value="all">All Status</option>
+            <option value="active">Active</option>
+            <option value="refill">Refill Soon</option>
+            <option value="completed">Completed</option>
+          </select>
+
+          <select class="rx-filter-select" id="rx-doctor-filter" aria-label="Filter by doctor">
+            <option value="all">All Doctors</option>
+            <option value="wilson">Dr. Sarah Wilson</option>
+            <option value="sharma">Dr. Priya Sharma</option>
+            <option value="patel">Dr. Rajesh Patel</option>
+          </select>
+
+          <select class="rx-filter-select" id="rx-sort-select" aria-label="Sort prescriptions">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+          </select>
+        </div>
+
+        <!-- Prescription Cards -->
+        <div class="rx-cards-list" id="rx-cards-container" role="list" aria-label="Prescription cards">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="rx-empty-state" id="rx-empty-state" role="status" aria-live="polite">
+          <div class="rx-empty-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10.5 20.5L3.5 13.5C1.5 11.5 1.5 8.5 3.5 6.5C5.5 4.5 8.5 4.5 10.5 6.5L17.5 13.5C19.5 15.5 19.5 18.5 17.5 20.5C15.5 22.5 12.5 22.5 10.5 20.5Z"/></svg>
+          </div>
+          <h3 class="rx-empty-title">No prescriptions found</h3>
+          <p class="rx-empty-desc">Try adjusting your filters or search terms to find medications.</p>
+          <button type="button" class="btn-rx-reset" id="rx-reset-btn">Reset Filters</button>
+        </div>
+      </section>
+
+      <!-- ============================================================ SECTION 2: LAB REPORTS ============================================================ -->
+      <section aria-label="Lab Reports" style="margin-top: 12px;">
+        <div class="rx-section-header">
+          <h2 class="rx-section-title">
+            <div class="rx-section-icon cyan" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 2v7.31M14 2v7.31M8.5 2h7M14 9.3a6.5 6.5 0 1 1-4 0"/></svg>
+            </div>
+            Lab Reports
+            <span class="rx-count-badge cyan" id="lab-count-badge">5</span>
+          </h2>
+        </div>
+
+        <!-- Lab Toolbar -->
+        <div class="rx-toolbar" role="search" aria-label="Filter lab reports">
+          <div class="rx-search-bar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input
+              type="search"
+              class="rx-search-input"
+              id="lab-search-input"
+              placeholder="Search test name, laboratory, doctor…"
+              aria-label="Search lab reports"
+              autocomplete="off"
+            >
+            <button type="button" id="lab-search-clear" class="timeline-search-clear" aria-label="Clear lab report search" style="display:flex; align-items:center; background:none; border:none; color:var(--text-muted); cursor:pointer; opacity:0; pointer-events:none; transition:opacity 0.2s;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          </div>
+
+          <select class="rx-filter-select" id="lab-type-filter" aria-label="Filter by test type">
+            <option value="all">All Types</option>
+            <option value="hematology">Hematology</option>
+            <option value="biochemistry">Biochemistry</option>
+            <option value="endocrinology">Endocrinology</option>
+          </select>
+
+          <select class="rx-filter-select" id="lab-sort-select" aria-label="Sort lab reports">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+          </select>
+        </div>
+
+        <!-- Lab Report Rows -->
+        <div class="lab-reports-list" id="lab-list-container" role="list" aria-label="Lab report list">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Lab Empty State -->
+        <div class="rx-empty-state" id="lab-empty-state" role="status" aria-live="polite">
+          <div class="rx-empty-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2v7.31M14 2v7.31M8.5 2h7M14 9.3a6.5 6.5 0 1 1-4 0"/></svg>
+          </div>
+          <h3 class="rx-empty-title">No lab reports found</h3>
+          <p class="rx-empty-desc">Try adjusting your filters or search terms to find test results.</p>
+          <button type="button" class="btn-rx-reset" id="lab-reset-btn">Reset Filters</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ============================================================ PRESCRIPTION DETAIL MODAL ============================================================ -->
+  <div class="appt-modal-backdrop" id="rx-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rx-modal-heading-title" aria-hidden="true">
+    <div class="rx-modal" role="document">
+
+      <!-- Modal Header -->
+      <div class="rx-modal-header">
+        <div class="rx-modal-title-group">
+          <div class="rx-modal-icon purple" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.5 20.5L3.5 13.5C1.5 11.5 1.5 8.5 3.5 6.5C5.5 4.5 8.5 4.5 10.5 6.5L17.5 13.5C19.5 15.5 19.5 18.5 17.5 20.5C15.5 22.5 12.5 22.5 10.5 20.5Z"/><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/></svg>
+          </div>
+          <div>
+            <h3 class="rx-modal-heading" id="rx-modal-heading-title" id="rx-modal-medicine">Prescription Details</h3>
+            <span class="rx-modal-subheading" id="rx-modal-type">Medication Information</span>
+          </div>
+        </div>
+        <button type="button" class="rx-modal-close-btn" id="rx-modal-close" aria-label="Close prescription modal">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="rx-modal-body">
+        <div class="rx-modal-demo-notice" role="note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>Sample prescription — for demonstration purposes only. Not a real medical record.</span>
+        </div>
+
+        <div class="rx-modal-meta-grid">
+          <div class="rx-modal-meta-item">
+            <span class="rx-modal-meta-label">Medicine</span>
+            <span class="rx-modal-meta-val" id="rx-modal-medicine">—</span>
+          </div>
+          <div class="rx-modal-meta-item">
+            <span class="rx-modal-meta-label">Status</span>
+            <span class="rx-modal-meta-val badge-inline">
+              <span class="rx-status-badge active" id="rx-modal-status">Active</span>
+            </span>
+          </div>
+          <div class="rx-modal-meta-item">
+            <span class="rx-modal-meta-label">Dosage</span>
+            <span class="rx-modal-meta-val" id="rx-modal-dosage">—</span>
+          </div>
+          <div class="rx-modal-meta-item">
+            <span class="rx-modal-meta-label">Frequency</span>
+            <span class="rx-modal-meta-val" id="rx-modal-frequency">—</span>
+          </div>
+          <div class="rx-modal-meta-item">
+            <span class="rx-modal-meta-label">Route</span>
+            <span class="rx-modal-meta-val" id="rx-modal-route">—</span>
+          </div>
+          <div class="rx-modal-meta-item">
+            <span class="rx-modal-meta-label">Refills</span>
+            <span class="rx-modal-meta-val" id="rx-modal-refills">—</span>
+          </div>
+          <div class="rx-modal-meta-item full">
+            <span class="rx-modal-meta-label">Prescribing Doctor</span>
+            <span class="rx-modal-meta-val" id="rx-modal-doctor">—</span>
+          </div>
+          <div class="rx-modal-meta-item">
+            <span class="rx-modal-meta-label">Prescribed On</span>
+            <span class="rx-modal-meta-val" id="rx-modal-prescribed">—</span>
+          </div>
+          <div class="rx-modal-meta-item">
+            <span class="rx-modal-meta-label">Duration</span>
+            <span class="rx-modal-meta-val" id="rx-modal-duration">—</span>
+          </div>
+          <div class="rx-modal-meta-item">
+            <span class="rx-modal-meta-label">Start Date</span>
+            <span class="rx-modal-meta-val" id="rx-modal-start">—</span>
+          </div>
+          <div class="rx-modal-meta-item">
+            <span class="rx-modal-meta-label">End Date</span>
+            <span class="rx-modal-meta-val" id="rx-modal-end">—</span>
+          </div>
+        </div>
+
+        <div class="rx-section-divider">Instructions</div>
+        <div class="rx-instructions-box" id="rx-modal-instructions">—</div>
+
+        <div class="rx-section-divider" style="margin-top:16px;">Side Effects (Common)</div>
+        <div class="rx-instructions-box" id="rx-modal-side-effects" style="border-color: rgba(255,184,36,0.2); background: rgba(255,184,36,0.05);">—</div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="rx-modal-footer">
+        <button type="button" class="btn-modal-close" id="rx-modal-dismiss">Close</button>
+        <button type="button" class="btn-modal-download" id="rx-modal-download" data-rx-id="">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Prescription
+        </button>
+        <button type="button" class="btn-modal-primary" id="rx-modal-refill" data-rx-id="">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6"/><path d="M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
+          Request Refill
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ LAB REPORT DETAIL MODAL ============================================================ -->
+  <div class="appt-modal-backdrop" id="lab-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lab-modal-heading-title" aria-hidden="true">
+    <div class="rx-modal lab-modal" role="document">
+
+      <!-- Modal Header -->
+      <div class="rx-modal-header">
+        <div class="rx-modal-title-group">
+          <div class="rx-modal-icon cyan" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 2v7.31M14 2v7.31M8.5 2h7M14 9.3a6.5 6.5 0 1 1-4 0"/></svg>
+          </div>
+          <div>
+            <h3 class="rx-modal-heading" id="lab-modal-heading-title" id="lab-modal-test-name">Lab Report Details</h3>
+            <span class="rx-modal-subheading" id="lab-modal-type">Laboratory Test Results</span>
+          </div>
+        </div>
+        <button type="button" class="rx-modal-close-btn" id="lab-modal-close" aria-label="Close lab report modal">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="rx-modal-body">
+        <div class="rx-modal-demo-notice" role="note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>Sample lab report — demonstration data only. Values are illustrative, not real medical results.</span>
+        </div>
+
+        <div class="rx-modal-meta-grid">
+          <div class="rx-modal-meta-item">
+            <span class="rx-modal-meta-label">Test Name</span>
+            <span class="rx-modal-meta-val" id="lab-modal-test-name">—</span>
+          </div>
+          <div class="rx-modal-meta-item">
+            <span class="rx-modal-meta-label">Result Status</span>
+            <span class="rx-modal-meta-val badge-inline">
+              <span class="rx-status-badge normal" id="lab-modal-status">Normal</span>
+            </span>
+          </div>
+          <div class="rx-modal-meta-item">
+            <span class="rx-modal-meta-label">Report Date</span>
+            <span class="rx-modal-meta-val" id="lab-modal-date">—</span>
+          </div>
+          <div class="rx-modal-meta-item">
+            <span class="rx-modal-meta-label">Test Type</span>
+            <span class="rx-modal-meta-val" id="lab-modal-type">—</span>
+          </div>
+          <div class="rx-modal-meta-item full">
+            <span class="rx-modal-meta-label">Laboratory</span>
+            <span class="rx-modal-meta-val" id="lab-modal-lab">—</span>
+          </div>
+          <div class="rx-modal-meta-item full">
+            <span class="rx-modal-meta-label">Ordered By</span>
+            <span class="rx-modal-meta-val" id="lab-modal-doctor">—</span>
+          </div>
+          <div class="rx-modal-meta-item full">
+            <span class="rx-modal-meta-label">Summary</span>
+            <span class="rx-modal-meta-val" id="lab-modal-summary" style="color:var(--text-secondary); font-size:0.84rem; line-height:1.5;">—</span>
+          </div>
+        </div>
+
+        <div class="rx-section-divider">Sample Reference Values</div>
+        <div style="overflow-x: auto; margin-bottom: 4px;">
+          <table class="lab-results-table" aria-label="Lab test parameters and reference values">
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Your Value</th>
+                <th>Reference Range</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="lab-modal-params-body">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="rx-modal-footer">
+        <button type="button" class="btn-modal-close" id="lab-modal-dismiss">Close</button>
+        <button type="button" class="btn-modal-download" id="lab-modal-download" data-lab-id="">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Report
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ES6 Module Controller -->
+  <script type="module" src="js/patient/prescriptions.js"></script>
+</body>
+</html>

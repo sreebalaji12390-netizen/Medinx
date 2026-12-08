@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Medinexus Lab Reports — View, search, filter and download verified clinical diagnostic test results.">
+  <meta name="theme-color" content="#030914">
+  <title>Lab Reports | Medinexus — Smart Doctor Connect</title>
+
+  <!-- Instant Flash-Free Theme Initialization -->
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('medinexus-theme') || 'dark';
+        if (t === 'system') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Core Design System & Lab Reports Stylesheets -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/pages/patient.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/modals.css">
+  <link rel="stylesheet" href="css/toast.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/pages/lab-reports.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       1. SIDEBAR NAVIGATION
+       ============================================================ -->
+  <aside class="app-sidebar" id="app-sidebar" aria-label="Patient Portal Navigation">
+    
+    <!-- Mobile Drawer Close Button -->
+    <button type="button" class="sidebar-close-btn" id="btn-sidebar-close" aria-label="Close navigation drawer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <!-- Sidebar Top: Brand Logo -->
+    <div class="sidebar-top">
+      <a href="patient-dashboard.html" class="sidebar-brand">
+        <div class="sidebar-logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </div>
+        <div class="sidebar-brand-text">
+          <span class="sidebar-brand-title">MEDINEXUS</span>
+          <span class="sidebar-brand-subtitle">Smart Health</span>
+        </div>
+      </a>
+
+      <!-- Navigation Section -->
+      <nav class="sidebar-nav-section">
+        <span class="sidebar-nav-label">Main Menu</span>
+        
+        <a href="patient-dashboard.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            <span>Dashboard</span>
+          </div>
+        </a>
+
+        <a href="ai-assistant.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10a10 10 0 0 1-10-10A10 10 0 0 1 12 2z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            <span>Medinexus AI</span>
+          </div>
+        </a>
+
+        <a href="doctors.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            <span>Find a Doctor</span>
+          </div>
+        </a>
+
+        <a href="appointments.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <span>Appointments</span>
+          </div>
+        </a>
+
+        <span class="sidebar-nav-label" style="margin-top: var(--space-4);">Care Services</span>
+
+        <a href="health-timeline.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+            <span>Health Records</span>
+          </div>
+        </a>
+
+        <a href="prescriptions.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <span>Prescriptions</span>
+          </div>
+        </a>
+
+        <a href="lab-reports.html" class="sidebar-nav-item active">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+            <span>Lab Reports</span>
+          </div>
+        </a>
+
+        <a href="telemedicine.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+            <span>Telemedicine</span>
+          </div>
+        </a>
+
+        <a href="notifications.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span>Notifications</span>
+          </div>
+        </a>
+
+        <a href="patient-profile.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span>Profile</span>
+          </div>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Sidebar Bottom: Settings & Logout -->
+    <div class="sidebar-footer">
+      <a href="settings.html" class="sidebar-nav-item">
+        <div class="sidebar-nav-item-content">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>Settings</span>
+        </div>
+      </a>
+
+      <button type="button" class="sidebar-nav-item sidebar-btn-logout btn-logout-trigger">
+        <div class="sidebar-nav-item-content">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <span>Sign Out</span>
+        </div>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <!-- ============================================================
+       2. MASTER WORKSPACE LAYOUT
+       ============================================================ -->
+  <div class="patient-dashboard-layout">
+    
+    <!-- Top Header -->
+    <header class="dashboard-header" role="banner">
+      <div class="header-left">
+        <button type="button" class="hamburger-mobile-btn" id="btn-hamburger-menu" aria-label="Open sidebar menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="header-greeting-group">
+          <h1 class="header-greeting-title">Lab Reports</h1>
+          <p class="header-greeting-sub">View and manage your diagnostic test results.</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <!-- Search -->
+        <div class="header-search-box">
+          <svg class="header-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" class="header-search-input" placeholder="Search diagnostic results..." aria-label="Search diagnostic results">
+          <span class="header-search-shortcut">⌘K</span>
+        </div>
+
+        <!-- Notification Bell -->
+        <div class="header-notif-wrapper">
+          <button type="button" class="header-notif-btn" id="btn-header-notif" aria-label="View notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span class="notif-pulse-dot" id="header-notif-dot"></span>
+          </button>
+          
+          <div class="header-notif-dropdown" id="header-notif-dropdown">
+            <div class="notif-dropdown-header">
+              <h4>Recent Notifications</h4>
+              <a href="notifications.html" style="font-size: 0.72rem; color: var(--accent-cyan); text-decoration: none; font-weight: 600;">View All</a>
+            </div>
+            <div class="notif-dropdown-list" id="header-notif-list">
+              <!-- Dynamically Populated -->
+            </div>
+          </div>
+        </div>
+
+        <!-- User Profile Badge -->
+        <a href="patient-profile.html" class="header-user-badge" aria-label="Patient Profile">
+          <div class="header-avatar-circle" id="header-avatar-circle">AJ</div>
+          <div class="header-user-info">
+            <span class="header-user-name" id="header-badge-name">Alex Johnson</span>
+            <span class="header-user-id" id="header-badge-id">MN-10284</span>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         3. LAB REPORTS MAIN CONTENT
+         ============================================================ -->
+    <main class="lab-reports-main" role="main">
+
+      <!-- Page Header -->
+      <div class="lab-page-header">
+        <div class="lab-page-title-group">
+          <div class="lab-page-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+            </svg>
+          </div>
+          <div>
+            <h2 class="lab-page-title">Lab Reports & Diagnostics</h2>
+            <p class="lab-page-subtitle">View and manage your diagnostic test results.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Telemetry Counters Row -->
+      <section class="lab-summary-grid" aria-label="Diagnostic Statistics">
+        <div class="lab-stat-card">
+          <div class="lab-stat-icon total">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          </div>
+          <div class="lab-stat-info">
+            <span class="lab-stat-val" id="stat-total-val">8</span>
+            <span class="lab-stat-label">Total Diagnostic Tests</span>
+          </div>
+        </div>
+
+        <div class="lab-stat-card">
+          <div class="lab-stat-icon normal">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          </div>
+          <div class="lab-stat-info">
+            <span class="lab-stat-val" id="stat-normal-val" style="color: var(--status-success);">6</span>
+            <span class="lab-stat-label">Normal Results</span>
+          </div>
+        </div>
+
+        <div class="lab-stat-card">
+          <div class="lab-stat-icon review">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          </div>
+          <div class="lab-stat-info">
+            <span class="lab-stat-val" id="stat-review-val" style="color: var(--status-warning);">1</span>
+            <span class="lab-stat-label">Review Recommended</span>
+          </div>
+        </div>
+
+        <div class="lab-stat-card">
+          <div class="lab-stat-icon pending">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </div>
+          <div class="lab-stat-info">
+            <span class="lab-stat-val" id="stat-pending-val" style="color: var(--accent-primary);">1</span>
+            <span class="lab-stat-label">Pending Sign-off</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter, Search & Sort Toolbar -->
+      <section class="lab-toolbar" aria-label="Search and Filter Controls">
+        <!-- Live Search -->
+        <div class="lab-search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" class="lab-search-input" id="lab-search-input" placeholder="Search test name, laboratory, doctor..." aria-label="Search reports" />
+        </div>
+
+        <!-- Dropdowns Group -->
+        <div class="lab-filters-group">
+          <!-- Type Filter -->
+          <select class="lab-select" id="lab-type-filter" aria-label="Filter by test type">
+            <option value="all">All Types</option>
+            <option value="Blood Test">Blood Test</option>
+            <option value="Imaging">Imaging</option>
+            <option value="Cardiology">Cardiology</option>
+            <option value="Hormone Test">Hormone Test</option>
+            <option value="Metabolic Test">Metabolic Test</option>
+            <option value="Other">Other</option>
+          </select>
+
+          <!-- Sort Select -->
+          <select class="lab-select" id="lab-sort-select" aria-label="Sort reports">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="normal">Normal First</option>
+            <option value="review">Needs Review First</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Reports Cards Grid -->
+      <section class="lab-reports-grid" id="lab-reports-container" aria-label="Diagnostic Reports List">
+        <!-- Dynamically rendered via js/patient/lab-reports.js -->
+      </section>
+
+      <!-- Empty State -->
+      <div class="lab-empty-state" id="lab-empty-state">
+        <div class="lab-empty-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </div>
+        <h3 style="font-family: var(--font-heading); font-size: 1.1rem; color: var(--text-primary); margin: 0;">No matching lab reports found</h3>
+        <p style="font-size: 0.82rem; color: var(--text-secondary); margin: 0;">Try adjusting your search query or reset the type filter.</p>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ============================================================
+       4. REPORT DETAIL MODAL
+       ============================================================ -->
+  <div class="modal-overlay" id="modal-lab-report" role="dialog" aria-modal="true" aria-labelledby="modal-report-title">
+    <div class="modal-container lab-modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="profile-card-icon cyan">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          </div>
+          <div>
+            <h3 class="modal-title" id="modal-report-title">Complete Blood Count (CBC)</h3>
+            <span class="lab-badge normal" id="modal-report-badge" style="margin-top: 4px;">Normal</span>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" id="btn-close-lab-modal" data-modal-close aria-label="Close report modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <!-- Report Metadata Overview -->
+      <div class="lab-modal-meta-grid">
+        <div class="lab-modal-meta-box">
+          <span class="lab-modal-meta-label">Patient Name</span>
+          <span class="lab-modal-meta-val" id="modal-patient-name">Alex Johnson</span>
+        </div>
+        <div class="lab-modal-meta-box">
+          <span class="lab-modal-meta-label">Patient ID</span>
+          <span class="lab-modal-meta-val" id="modal-patient-id">MN-10284</span>
+        </div>
+        <div class="lab-modal-meta-box">
+          <span class="lab-modal-meta-label">Report Date</span>
+          <span class="lab-modal-meta-val" id="modal-report-date">Aug 26, 2026</span>
+        </div>
+        <div class="lab-modal-meta-box">
+          <span class="lab-modal-meta-label">Report Identifier</span>
+          <span class="lab-modal-meta-val" id="modal-report-id">MED-RPT-LAB_001</span>
+        </div>
+        <div class="lab-modal-meta-box">
+          <span class="lab-modal-meta-label">Diagnostic Laboratory</span>
+          <span class="lab-modal-meta-val" id="modal-report-lab">Medinexus Central Diagnostic Lab</span>
+        </div>
+        <div class="lab-modal-meta-box">
+          <span class="lab-modal-meta-label">Referring Doctor</span>
+          <span class="lab-modal-meta-val" id="modal-report-doctor">Dr. Sarah Wilson</span>
+        </div>
+      </div>
+
+      <!-- Parameters Table -->
+      <div class="lab-table-wrap">
+        <table class="lab-table" aria-label="Test parameter results">
+          <thead>
+            <tr>
+              <th>Test Parameter</th>
+              <th>Result Value</th>
+              <th>Reference Range</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="modal-parameters-tbody">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Remarks Box -->
+      <div style="background: var(--bg-surface-elevated); border: 1px solid var(--surface-glass-border); border-radius: var(--radius-md); padding: 14px; margin-top: var(--space-3);">
+        <span class="lab-modal-meta-label" style="display: block; margin-bottom: 4px; color: var(--accent-primary);">Physician & Laboratory Remarks</span>
+        <p id="modal-report-remarks" style="font-size: var(--text-xs); color: var(--text-secondary); line-height: 1.5; margin: 0;">
+          All hematological parameters within normal limits. WBC, RBC, hemoglobin, hematocrit, and platelets show optimal stability.
+        </p>
+      </div>
+
+      <div class="modal-footer" style="justify-content: space-between;">
+        <button type="button" class="btn-lab-action download" id="btn-modal-download-report" style="flex: unset; padding: 10px 20px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>Download PDF Report</span>
+        </button>
+        <button type="button" class="btn-profile-secondary" data-modal-close>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Lab Reports Controller -->
+  <script type="module" src="js/patient/lab-reports.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,312 @@
+/* ============================================================
+   MEDINEXUS DESIGN SYSTEM — SIDEBAR NAVIGATION
+   Phase 4.9 Patient Portal Navigation System (Dark + Light)
+   ============================================================ */
+
+/* 1. MASTER DESKTOP SIDEBAR */
+.app-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 260px;
+  background: var(--bg-sidebar, rgba(6, 14, 30, 0.92));
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border-right: 1px solid var(--surface-glass-border, rgba(255, 255, 255, 0.08));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: var(--z-navbar);
+  box-sizing: border-box;
+  padding: var(--space-6) var(--space-4);
+  transition: transform var(--transition-smooth), width var(--transition-normal), background var(--transition-normal), border-color var(--transition-normal);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Sidebar Brand Header */
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-2) var(--space-6) var(--space-2);
+  border-bottom: 1px solid var(--surface-glass-border, rgba(255, 255, 255, 0.06));
+  text-decoration: none;
+}
+
+.sidebar-logo-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #00D9FF 0%, #3182FF 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #030712;
+  box-shadow: 0 0 18px rgba(0, 217, 255, 0.45);
+  flex-shrink: 0;
+}
+
+.sidebar-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-brand-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary, #FFFFFF);
+  line-height: 1.1;
+}
+
+.sidebar-brand-subtitle {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent-cyan);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+/* 2. NAVIGATION MENU LIST */
+.sidebar-nav-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4) 0;
+  flex: 1;
+}
+
+.sidebar-nav-label {
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  padding: var(--space-2) var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  position: relative;
+  outline: none;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.sidebar-nav-item-content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1;
+}
+
+.sidebar-nav-item svg {
+  width: 18px;
+  height: 18px;
+  max-width: 18px;
+  max-height: 18px;
+  min-width: 18px;
+  min-height: 18px;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast), transform var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.sidebar-nav-item:hover {
+  background: rgba(49, 130, 255, 0.08);
+  color: var(--text-primary);
+  border-color: rgba(49, 130, 255, 0.2);
+}
+
+.sidebar-nav-item:hover svg {
+  color: var(--accent-cyan);
+  transform: translateX(2px);
+}
+
+/* Active Navigation State */
+.sidebar-nav-item.active {
+  background: linear-gradient(90deg, rgba(0, 217, 255, 0.15) 0%, rgba(49, 130, 255, 0.08) 100%);
+  color: var(--text-primary);
+  font-weight: 600;
+  border: 1px solid rgba(0, 217, 255, 0.3);
+  box-shadow: 0 0 20px rgba(0, 217, 255, 0.12);
+}
+
+.sidebar-nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3.5px;
+  background: var(--accent-cyan);
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  box-shadow: 0 0 10px var(--accent-cyan);
+}
+
+.sidebar-nav-item.active svg {
+  color: var(--accent-cyan);
+}
+
+/* Nav Badge Counter (e.g. for notifications) */
+.sidebar-nav-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  background: var(--accent-cyan);
+  color: #030712;
+  box-shadow: 0 0 8px rgba(0, 217, 255, 0.5);
+}
+
+/* 3. SIDEBAR FOOTER (Settings & Logout) */
+.sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--surface-glass-border, rgba(255, 255, 255, 0.06));
+}
+
+.sidebar-btn-logout:hover {
+  background: rgba(255, 83, 112, 0.12);
+  color: var(--status-danger);
+}
+
+.sidebar-btn-logout:hover svg {
+  color: var(--status-danger);
+}
+
+/* 4. MOBILE DRAWER & BACKDROP */
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 7, 18, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: calc(var(--z-navbar) - 1);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-normal);
+}
+
+[data-theme="light"] .sidebar-backdrop {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.sidebar-backdrop.active,
+.sidebar-backdrop.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Close button inside mobile sidebar */
+.sidebar-close-btn {
+  display: none;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-glass-border, rgba(255, 255, 255, 0.08));
+  color: var(--text-secondary);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 1px solid var(--surface-glass-border);
+  transition: all var(--transition-fast);
+}
+
+.sidebar-close-btn:hover {
+  background: rgba(255, 83, 112, 0.2);
+  color: var(--status-danger);
+}
+
+/* Light Theme Specific Enhancements */
+[data-theme="light"] .app-sidebar {
+  background: #FFFFFF;
+  border-right: 1px solid var(--surface-glass-border);
+  box-shadow: 2px 0 16px rgba(15, 31, 61, 0.05);
+}
+
+[data-theme="light"] .sidebar-nav-item {
+  color: var(--text-secondary);
+}
+
+[data-theme="light"] .sidebar-nav-item svg {
+  color: var(--text-secondary);
+}
+
+[data-theme="light"] .sidebar-nav-item:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+  border-color: rgba(22, 119, 255, 0.15);
+}
+
+[data-theme="light"] .sidebar-nav-item:hover svg {
+  color: var(--accent-primary);
+}
+
+[data-theme="light"] .sidebar-nav-item.active {
+  background: rgba(22, 119, 255, 0.08);
+  color: var(--accent-primary);
+  border-color: rgba(22, 119, 255, 0.25);
+  box-shadow: 0 2px 8px rgba(22, 119, 255, 0.08);
+}
+
+[data-theme="light"] .sidebar-nav-item.active::before {
+  background: var(--accent-primary);
+}
+
+[data-theme="light"] .sidebar-nav-item.active svg {
+  color: var(--accent-primary);
+}
+
+[data-theme="light"] .sidebar-nav-badge {
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(22, 119, 255, 0.3);
+}
+
+/* 5. RESPONSIVE SIDEBAR BREAKPOINTS */
+@media (max-width: 1099px) {
+  .app-sidebar {
+    transform: translateX(-100%);
+    width: 280px;
+    z-index: var(--z-modal);
+  }
+
+  .app-sidebar.drawer-open,
+  .app-sidebar.mobile-open {
+    transform: translateX(0);
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 217, 255, 0.15);
+  }
+
+  [data-theme="light"] .app-sidebar.drawer-open,
+  [data-theme="light"] .app-sidebar.mobile-open {
+    box-shadow: 0 10px 40px rgba(15, 23, 42, 0.2);
+  }
+
+  .sidebar-close-btn {
+    display: flex;
+  }
+}

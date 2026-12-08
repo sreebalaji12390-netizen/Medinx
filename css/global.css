@@ -1,0 +1,217 @@
+/* ============================================================
+   MEDINEXUS DESIGN SYSTEM — GLOBAL ATMOSPHERIC BACKGROUNDS
+   Phase 4.9 Light + Dark Theming Alignment
+   ============================================================ */
+
+body {
+  background-color: var(--bg-primary);
+  background-image: 
+    radial-gradient(circle at 18% 18%, rgba(0, 229, 255, 0.09) 0%, transparent 42%),
+    radial-gradient(circle at 82% 28%, rgba(79, 140, 255, 0.12) 0%, transparent 48%),
+    radial-gradient(circle at 50% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 52%),
+    radial-gradient(circle at 75% 85%, rgba(34, 211, 166, 0.05) 0%, transparent 45%);
+  background-attachment: fixed;
+  position: relative;
+  overflow-x: hidden;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+/* Light Theme Body Background Atmosphere */
+[data-theme="light"] body,
+body[data-theme="light"] {
+  background-color: var(--bg-primary);
+  background-image: 
+    radial-gradient(circle at 12% 14%, rgba(2, 132, 199, 0.07) 0%, transparent 42%),
+    radial-gradient(circle at 88% 22%, rgba(29, 104, 223, 0.06) 0%, transparent 46%),
+    radial-gradient(circle at 50% 80%, rgba(109, 40, 217, 0.04) 0%, transparent 52%);
+  color: var(--text-primary);
+}
+
+/* Subtle High-Tech Medical Grid Overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+  pointer-events: none;
+  z-index: var(--z-background);
+}
+
+[data-theme="light"] body::before {
+  background-image: 
+    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+}
+
+/* Top Subtle Ambient Light Sweep */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 30%;
+  width: 40%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.4), rgba(79, 140, 255, 0.6), rgba(139, 92, 246, 0.4), transparent);
+  filter: blur(1px);
+  pointer-events: none;
+  z-index: var(--z-navbar);
+}
+
+[data-theme="light"] body::after {
+  background: linear-gradient(90deg, transparent, rgba(2, 132, 199, 0.5), rgba(29, 104, 223, 0.5), rgba(109, 40, 217, 0.4), transparent);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cyan);
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* Text Selection */
+::selection {
+  background: rgba(49, 130, 255, 0.25);
+  color: inherit;
+}
+
+/* Standard Layout Containers */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-6);
+  padding-right: var(--space-6);
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: var(--container-narrow);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-6);
+  padding-right: var(--space-6);
+}
+
+/* Section Spacing Standard */
+.section-padding {
+  padding-top: var(--space-20);
+  padding-bottom: var(--space-20);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto var(--space-12) auto;
+}
+
+.section-header .eyebrow-badge {
+  margin-bottom: var(--space-4);
+}
+
+.section-header .heading-section {
+  margin-bottom: var(--space-4);
+}
+
+/* Ambient Glow Orbs */
+.glow-orb {
+  position: absolute;
+  border-radius: var(--radius-full);
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.65;
+}
+
+[data-theme="light"] .glow-orb {
+  opacity: 0.28;
+}
+
+.glow-orb-cyan {
+  background: rgba(0, 229, 255, 0.25);
+}
+
+.glow-orb-blue {
+  background: rgba(79, 140, 255, 0.25);
+}
+
+.glow-orb-violet {
+  background: rgba(139, 92, 246, 0.22);
+}
+
+.glow-orb-mint {
+  background: rgba(34, 211, 166, 0.16);
+}
+
+/* ============================================================
+   GRADIENT TEXT UTILITIES
+   ============================================================ */
+.text-gradient-tricolor {
+  background: var(--accent-gradient-tricolor);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-cyan {
+  background: var(--accent-gradient-cyan);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-connected {
+  background: linear-gradient(135deg, #00D9FF 0%, #3182FF 55%, #C45CFF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+[data-theme="light"] .text-gradient-connected {
+  background: linear-gradient(135deg, #0284C7 0%, #1D68DF 55%, #7C3AED 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================================
+   SIDEBAR TOP WRAPPER (Patient/Doctor Portal Shared Layout)
+   ============================================================ */
+.sidebar-top {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Header Greeting Group */
+.header-greeting-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}

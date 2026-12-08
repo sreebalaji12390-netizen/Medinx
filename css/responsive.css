@@ -1,0 +1,183 @@
+/* ============================================================
+   MEDINEXUS DESIGN SYSTEM — RESPONSIVE ADAPTATIONS
+   Breakpoints: 1200px, 992px, 768px, 576px (PRD Section 25)
+   ============================================================ */
+
+/* 1. LAPTOP & DESKTOP NARROW (< 1200px) */
+@media (max-width: 1200px) {
+  .hero-grid {
+    gap: var(--space-8);
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 2. TABLET (< 992px) */
+@media (max-width: 992px) {
+  :root {
+    --navbar-height: 72px;
+  }
+
+  .nav-menu-desktop,
+  .nav-actions-desktop {
+    display: none;
+  }
+
+  .hamburger-btn {
+    display: flex;
+  }
+
+  .nav-mobile-drawer {
+    display: flex;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: var(--space-12);
+  }
+
+  .hero-content {
+    margin: 0 auto;
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-ctas {
+    justify-content: center;
+  }
+
+  .hero-visual-wrapper {
+    height: 480px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+  }
+}
+
+/* 3. MOBILE (< 768px) */
+@media (max-width: 768px) {
+  .section-padding {
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-12);
+  }
+
+  .hero-section {
+    padding-top: var(--space-10);
+    padding-bottom: var(--space-12);
+  }
+
+  .hero-visual-wrapper {
+    height: 420px;
+    width: 100%;
+  }
+
+  .ai-orb-core {
+    width: 150px;
+    height: 150px;
+  }
+
+  .orbital-ring-1 {
+    width: 240px;
+    height: 240px;
+  }
+
+  .orbital-ring-2 {
+    width: 300px;
+    height: 300px;
+  }
+
+  /* Reposition floating cards for mobile */
+  .hero-visual-wrapper .card-hero-doctor {
+    top: 2% !important;
+    left: 2% !important;
+    min-width: 180px;
+  }
+
+  .hero-visual-wrapper .card-hero-appointment {
+    top: 2% !important;
+    right: 2% !important;
+    min-width: 170px;
+  }
+
+  .hero-visual-wrapper .card-hero-score {
+    bottom: 4% !important;
+    left: 2% !important;
+    min-width: 130px;
+  }
+
+  .hero-visual-wrapper .card-hero-heartrate {
+    bottom: 4% !important;
+    right: 2% !important;
+    min-width: 140px;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--space-4);
+  }
+}
+
+/* 4. SMALL MOBILE (< 576px) */
+@media (max-width: 576px) {
+  .container {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+
+  .hero-ctas {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-ctas .btn {
+    width: 100%;
+  }
+
+  .hero-visual-wrapper {
+    height: 360px;
+  }
+
+  .hero-floating-card {
+    padding: var(--space-2) var(--space-3);
+  }
+}

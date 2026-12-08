@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Medinexus Patient Profile — Manage your personal information, clinical summary, emergency contact and insurance details.">
+  <meta name="theme-color" content="#030914">
+  <title>Patient Profile | Medinexus — Smart Doctor Connect</title>
+
+  <!-- Instant Flash-Free Theme Initialization -->
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('medinexus-theme') || 'dark';
+        if (t === 'system') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Core Design System & Profile Stylesheets -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/pages/patient.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/modals.css">
+  <link rel="stylesheet" href="css/toast.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/pages/profile.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       1. SIDEBAR NAVIGATION
+       ============================================================ -->
+  <aside class="app-sidebar" id="app-sidebar" aria-label="Patient Portal Navigation">
+    
+    <!-- Mobile Drawer Close Button -->
+    <button type="button" class="sidebar-close-btn" id="btn-sidebar-close" aria-label="Close navigation drawer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <!-- Sidebar Top: Brand Logo -->
+    <div class="sidebar-top">
+      <a href="patient-dashboard.html" class="sidebar-brand">
+        <div class="sidebar-logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </div>
+        <div class="sidebar-brand-text">
+          <span class="sidebar-brand-title">MEDINEXUS</span>
+          <span class="sidebar-brand-subtitle">Smart Health</span>
+        </div>
+      </a>
+
+      <!-- Navigation Section -->
+      <nav class="sidebar-nav-section">
+        <span class="sidebar-nav-label">Main Menu</span>
+        
+        <a href="patient-dashboard.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            <span>Dashboard</span>
+          </div>
+        </a>
+
+        <a href="ai-assistant.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10a10 10 0 0 1-10-10A10 10 0 0 1 12 2z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            <span>Medinexus AI</span>
+          </div>
+        </a>
+
+        <a href="doctors.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            <span>Find a Doctor</span>
+          </div>
+        </a>
+
+        <a href="appointments.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <span>Appointments</span>
+          </div>
+        </a>
+
+        <span class="sidebar-nav-label" style="margin-top: var(--space-4);">Care Services</span>
+
+        <a href="health-timeline.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+            <span>Health Records</span>
+          </div>
+        </a>
+
+        <a href="prescriptions.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            <span>Prescriptions</span>
+          </div>
+        </a>
+
+        <a href="lab-reports.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+            <span>Lab Reports</span>
+          </div>
+        </a>
+
+        <a href="telemedicine.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+            <span>Telemedicine</span>
+          </div>
+        </a>
+
+        <a href="notifications.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span>Notifications</span>
+          </div>
+        </a>
+
+        <a href="patient-profile.html" class="sidebar-nav-item active">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span>Profile</span>
+          </div>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Sidebar Bottom: Settings & Logout -->
+    <div class="sidebar-footer">
+      <a href="settings.html" class="sidebar-nav-item">
+        <div class="sidebar-nav-item-content">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>Settings</span>
+        </div>
+      </a>
+
+      <button type="button" class="sidebar-nav-item sidebar-btn-logout btn-logout-trigger">
+        <div class="sidebar-nav-item-content">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <span>Sign Out</span>
+        </div>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <!-- ============================================================
+       2. MASTER WORKSPACE LAYOUT
+       ============================================================ -->
+  <div class="patient-dashboard-layout">
+    
+    <!-- Top Header -->
+    <header class="dashboard-header" role="banner">
+      <div class="header-left">
+        <button type="button" class="hamburger-mobile-btn" id="btn-hamburger-menu" aria-label="Open sidebar menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="header-greeting-group">
+          <h1 class="header-greeting-title">My Profile</h1>
+          <p class="header-greeting-sub">Manage your personal information and healthcare details.</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <!-- Search -->
+        <div class="header-search-box">
+          <svg class="header-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" class="header-search-input" placeholder="Search profile details..." aria-label="Search profile details">
+          <span class="header-search-shortcut">⌘K</span>
+        </div>
+
+        <!-- Notification Bell -->
+        <div class="header-notif-wrapper">
+          <button type="button" class="header-notif-btn" id="btn-header-notif" aria-label="View notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span class="notif-pulse-dot" id="header-notif-dot"></span>
+          </button>
+          
+          <div class="header-notif-dropdown" id="header-notif-dropdown">
+            <div class="notif-dropdown-header">
+              <h4>Recent Notifications</h4>
+              <a href="notifications.html" style="font-size: 0.72rem; color: var(--accent-cyan); text-decoration: none; font-weight: 600;">View All</a>
+            </div>
+            <div class="notif-dropdown-list" id="header-notif-list">
+              <!-- Dynamically Populated -->
+            </div>
+          </div>
+        </div>
+
+        <!-- User Profile Badge -->
+        <a href="patient-profile.html" class="header-user-badge" aria-label="Patient Profile">
+          <div class="header-avatar-circle" id="header-avatar-circle">AJ</div>
+          <div class="header-user-info">
+            <span class="header-user-name" id="header-badge-name">Alex Johnson</span>
+            <span class="header-user-id" id="header-badge-id">MN-10284</span>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         3. PROFILE MAIN CONTENT
+         ============================================================ -->
+    <main class="profile-main" role="main">
+
+      <!-- Page Title Strip -->
+      <div class="profile-page-header">
+        <div class="profile-page-title-group">
+          <div class="profile-page-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </div>
+          <div>
+            <h2 class="profile-page-title">Patient Profile & Clinical Summary</h2>
+            <p class="profile-page-subtitle">Your verified personal identity, emergency contacts, clinical markers, and health insurance policy.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Profile Banner Card -->
+      <section class="profile-hero-card" aria-label="Patient Identity Banner">
+        <div class="profile-hero-left">
+          <div class="profile-hero-avatar-wrap">
+            <div class="profile-hero-avatar" id="profile-hero-avatar">AJ</div>
+            <span class="profile-hero-status-dot" title="Active Patient Account"></span>
+          </div>
+
+          <div class="profile-hero-info">
+            <div class="profile-hero-name-row">
+              <h3 class="profile-hero-name" id="profile-hero-name">Alex Johnson</h3>
+              <span class="profile-hero-id-pill" id="profile-hero-id">MN-10284</span>
+              <span class="profile-tag-badge">Internal ID: <strong id="profile-hero-internal-id">pat_001</strong></span>
+            </div>
+
+            <div class="profile-hero-meta">
+              <div class="profile-hero-meta-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <span id="profile-hero-email">patient@medinexus.demo</span>
+              </div>
+              <div class="profile-hero-meta-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                <span id="profile-hero-phone">+1 (555) 234-8901</span>
+              </div>
+            </div>
+
+            <div class="profile-hero-badges">
+              <span class="profile-tag-badge">🩸 Blood Group: <strong>O+</strong></span>
+              <span class="profile-tag-badge">🎂 Age: <strong>24 Yrs</strong></span>
+              <span class="profile-tag-badge">👤 Gender: <strong>Male</strong></span>
+              <span class="profile-tag-badge insurance">🛡️ Shield Health (Gold Tier)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-hero-actions">
+          <button type="button" class="btn-profile-primary" id="btn-open-edit-profile">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+            <span>Edit Profile</span>
+          </button>
+          <button type="button" class="btn-profile-secondary" id="btn-open-change-avatar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+            <span>Change Avatar</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4-Card Structured Grid Layout -->
+      <div class="profile-grid-layout">
+
+        <!-- 1. PERSONAL INFORMATION CARD -->
+        <div class="profile-card">
+          <div class="profile-card-header">
+            <div class="profile-card-title-wrap">
+              <div class="profile-card-icon cyan">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              </div>
+              <h4 class="profile-card-title">Personal Information</h4>
+            </div>
+            <span class="profile-tag-badge">Primary Identity</span>
+          </div>
+
+          <div class="profile-card-body">
+            <div class="profile-data-list">
+              <div class="profile-data-item">
+                <span class="profile-data-label">Full Name</span>
+                <span class="profile-data-val" id="info-full-name">Alex Johnson</span>
+              </div>
+              <div class="profile-data-item">
+                <span class="profile-data-label">Email Address</span>
+                <span class="profile-data-val" id="info-email">patient@medinexus.demo</span>
+              </div>
+              <div class="profile-data-item">
+                <span class="profile-data-label">Phone Number</span>
+                <span class="profile-data-val" id="info-phone">+1 (555) 234-8901</span>
+              </div>
+              <div class="profile-data-item">
+                <span class="profile-data-label">Date of Birth</span>
+                <span class="profile-data-val" id="info-dob">May 15, 2002 (24 Yrs)</span>
+              </div>
+              <div class="profile-data-item">
+                <span class="profile-data-label">Gender</span>
+                <span class="profile-data-val" id="info-gender">Male</span>
+              </div>
+              <div class="profile-data-item">
+                <span class="profile-data-label">Blood Group</span>
+                <span class="profile-data-val accent" id="info-blood-group">O Positive (O+)</span>
+              </div>
+              <div class="profile-data-item full-width">
+                <span class="profile-data-label">Residential Address</span>
+                <span class="profile-data-val" id="info-address">742 Evergreen Terrace, Medical District, Boston, MA 02115</span>
+              </div>
+              <div class="profile-data-item full-width">
+                <span class="profile-data-label">Preferred Communication Language</span>
+                <span class="profile-data-val" id="info-language">English (US)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. EMERGENCY CONTACT CARD -->
+        <div class="profile-card">
+          <div class="profile-card-header">
+            <div class="profile-card-title-wrap">
+              <div class="profile-card-icon amber">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+              </div>
+              <h4 class="profile-card-title">Emergency Contact</h4>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="profile-tag-badge" style="background: rgba(255, 184, 36, 0.12); color: var(--status-warning); border-color: rgba(255, 184, 36, 0.3);">Priority 1</span>
+              <button type="button" class="btn-profile-secondary" id="btn-edit-em-contact" style="padding: 4px 10px; font-size: 0.72rem; border-radius: 6px;">Edit</button>
+            </div>
+          </div>
+
+          <div class="profile-card-body">
+            <div class="profile-data-list">
+              <div class="profile-data-item">
+                <span class="profile-data-label">Contact Name</span>
+                <span class="profile-data-val" id="em-contact-name">Sarah Johnson</span>
+              </div>
+              <div class="profile-data-item">
+                <span class="profile-data-label">Relationship</span>
+                <span class="profile-data-val" id="em-contact-relation">Sister</span>
+              </div>
+              <div class="profile-data-item">
+                <span class="profile-data-label">Emergency Phone</span>
+                <span class="profile-data-val accent" id="em-contact-phone">+1 (555) 890-1234</span>
+              </div>
+              <div class="profile-data-item">
+                <span class="profile-data-label">Email Address</span>
+                <span class="profile-data-val" id="em-contact-email">sarah.j@family.demo</span>
+              </div>
+              <div class="profile-data-item full-width" style="margin-top: 4px;">
+                <div style="background: var(--bg-surface-elevated); border: 1px solid var(--surface-glass-border); border-radius: var(--radius-md); padding: 12px; font-size: 0.78rem; color: var(--text-secondary); line-height: 1.5;">
+                  💡 <strong>Emergency Directive:</strong> In case of clinical triage or hospital admission, this contact is authorized to receive medical status updates.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. HEALTHCARE INFORMATION CARD -->
+        <div class="profile-card">
+          <div class="profile-card-header">
+            <div class="profile-card-title-wrap">
+              <div class="profile-card-icon green">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+              </div>
+              <h4 class="profile-card-title">Healthcare Information</h4>
+            </div>
+            <span class="profile-tag-badge">Clinical Record</span>
+          </div>
+
+          <div class="profile-card-body">
+            <div class="profile-data-list">
+              <div class="profile-data-item">
+                <span class="profile-data-label">Blood Group</span>
+                <span class="profile-data-val" id="health-blood-group">O Positive (O+)</span>
+              </div>
+              <div class="profile-data-item">
+                <span class="profile-data-label">Primary Care Doctor</span>
+                <span class="profile-data-val" id="health-physician">Dr. Sarah Wilson, MD</span>
+              </div>
+
+              <div class="profile-data-item">
+                <span class="profile-data-label">Height</span>
+                <span class="profile-data-val" id="health-height">5 ft 10 in (178 cm)</span>
+              </div>
+              <div class="profile-data-item">
+                <span class="profile-data-label">Weight</span>
+                <span class="profile-data-val" id="health-weight">165 lbs (75 kg)</span>
+              </div>
+
+              <div class="profile-data-item full-width">
+                <span class="profile-data-label">Known Allergies</span>
+                <div class="profile-pills-wrap" id="health-allergies-list">
+                  <span class="profile-pill warning">Penicillin</span>
+                  <span class="profile-pill warning">Peanuts (Mild)</span>
+                </div>
+              </div>
+
+              <div class="profile-data-item full-width">
+                <span class="profile-data-label">Chronic Conditions</span>
+                <div class="profile-pills-wrap" id="health-conditions-list">
+                  <span class="profile-pill">Hypertension (Stage 1 - Controlled)</span>
+                  <span class="profile-pill">Seasonal Allergies</span>
+                </div>
+              </div>
+
+              <div class="profile-data-item full-width">
+                <span class="profile-data-label">Active Prescriptions & Medications</span>
+                <div class="profile-pills-wrap" id="health-medications-list">
+                  <div class="profile-pill success" style="border-radius: 8px; width: 100%; box-sizing: border-box;">💊 Lisinopril 10mg — 1 Tablet Daily (Morning)</div>
+                  <div class="profile-pill success" style="border-radius: 8px; width: 100%; box-sizing: border-box;">💊 Cetirizine 10mg — As needed for allergies</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. INSURANCE INFORMATION CARD -->
+        <div class="profile-card">
+          <div class="profile-card-header">
+            <div class="profile-card-title-wrap">
+              <div class="profile-card-icon blue">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              </div>
+              <h4 class="profile-card-title">Insurance Information</h4>
+            </div>
+            <span class="insurance-card-badge">✓ Active</span>
+          </div>
+
+          <div class="profile-card-body">
+            <div class="insurance-meta-box">
+              <div class="insurance-meta-left">
+                <span class="insurance-meta-title">Insurance Provider</span>
+                <span class="insurance-meta-value" id="ins-provider">Medinexus Shield Health</span>
+              </div>
+              <span class="profile-tag-badge insurance" id="ins-tier">Gold Tier</span>
+            </div>
+
+            <div class="profile-data-list" style="margin-top: var(--space-2);">
+              <div class="profile-data-item">
+                <span class="profile-data-label">Policy Number</span>
+                <span class="profile-data-val accent" id="ins-policy">MSH-884920-A</span>
+              </div>
+              <div class="profile-data-item">
+                <span class="profile-data-label">Member ID</span>
+                <span class="profile-data-val" id="ins-member-id">MN-10284-01</span>
+              </div>
+              <div class="profile-data-item">
+                <span class="profile-data-label">Coverage Status</span>
+                <span class="profile-data-val" id="ins-status" style="color: var(--status-success);">Active Coverage • Verified</span>
+              </div>
+              <div class="profile-data-item">
+                <span class="profile-data-label">Valid Through</span>
+                <span class="profile-data-val" id="ins-valid-thru">Dec 31, 2026</span>
+              </div>
+              <div class="profile-data-item full-width">
+                <span class="profile-data-label">Copay Details</span>
+                <span class="profile-data-val" id="ins-copay">$15 Primary Care Consultation / $30 Specialist Visit</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. ACCOUNT INFORMATION CARD -->
+        <div class="profile-card" style="grid-column: 1 / -1;">
+          <div class="profile-card-header">
+            <div class="profile-card-title-wrap">
+              <div class="profile-card-icon violet">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              </div>
+              <h4 class="profile-card-title">Account Information</h4>
+            </div>
+            <span class="profile-tag-badge insurance" style="background: rgba(34, 211, 166, 0.12); color: var(--status-success); border-color: rgba(34, 211, 166, 0.3);">✓ Email Verified</span>
+          </div>
+
+          <div class="profile-card-body">
+            <div class="profile-data-list" style="grid-template-columns: repeat(4, 1fr);">
+              <div class="profile-data-item">
+                <span class="profile-data-label">Patient ID</span>
+                <span class="profile-data-val accent" id="acc-patient-id">pat_001 (MN-10284)</span>
+              </div>
+              <div class="profile-data-item">
+                <span class="profile-data-label">Account Created</span>
+                <span class="profile-data-val" id="acc-created-date">Jan 15, 2026</span>
+              </div>
+              <div class="profile-data-item">
+                <span class="profile-data-label">Last Profile Update</span>
+                <span class="profile-data-val" id="acc-updated-date">Aug 31, 2026</span>
+              </div>
+              <div class="profile-data-item">
+                <span class="profile-data-label">Verification Status</span>
+                <span class="profile-data-val" style="color: var(--status-success); font-weight: 700;">Email Verified • 2FA Ready</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ============================================================
+       4. EDIT PROFILE MODAL
+       ============================================================ -->
+  <div class="modal-overlay" id="modal-edit-profile" role="dialog" aria-modal="true" aria-labelledby="modal-edit-title">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="profile-card-icon cyan">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+          </div>
+          <h3 class="modal-title" id="modal-edit-title">Edit Patient Profile</h3>
+        </div>
+        <button type="button" class="modal-close-btn" data-modal-close aria-label="Close edit profile modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="modal-form-grid">
+        <div class="modal-form-group full-width">
+          <label class="modal-label" for="edit-name">Full Name *</label>
+          <input type="text" class="modal-input" id="edit-name" placeholder="e.g. Alex Johnson" required />
+        </div>
+
+        <div class="modal-form-group">
+          <label class="modal-label" for="edit-email">Email Address *</label>
+          <input type="email" class="modal-input" id="edit-email" placeholder="e.g. patient@medinexus.demo" required />
+        </div>
+
+        <div class="modal-form-group">
+          <label class="modal-label" for="edit-phone">Phone Number *</label>
+          <input type="tel" class="modal-input" id="edit-phone" placeholder="e.g. +1 (555) 234-8901" required />
+        </div>
+
+        <div class="modal-form-group">
+          <label class="modal-label" for="edit-dob">Date of Birth</label>
+          <input type="date" class="modal-input" id="edit-dob" />
+        </div>
+
+        <div class="modal-form-group">
+          <label class="modal-label" for="edit-gender">Gender</label>
+          <select class="modal-select" id="edit-gender">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other / Non-Binary</option>
+            <option value="prefer_not_to_say">Prefer not to say</option>
+          </select>
+        </div>
+
+        <div class="modal-form-group">
+          <label class="modal-label" for="edit-height">Height</label>
+          <input type="text" class="modal-input" id="edit-height" placeholder="e.g. 5 ft 10 in (178 cm)" />
+        </div>
+
+        <div class="modal-form-group">
+          <label class="modal-label" for="edit-weight">Weight</label>
+          <input type="text" class="modal-input" id="edit-weight" placeholder="e.g. 165 lbs (75 kg)" />
+        </div>
+
+        <div class="modal-form-group full-width">
+          <label class="modal-label" for="edit-blood-group">Blood Group</label>
+          <select class="modal-select" id="edit-blood-group">
+            <option value="O Positive (O+)">O Positive (O+)</option>
+            <option value="O Negative (O-)">O Negative (O-)</option>
+            <option value="A Positive (A+)">A Positive (A+)</option>
+            <option value="A Negative (A-)">A Negative (A-)</option>
+            <option value="B Positive (B+)">B Positive (B+)</option>
+            <option value="B Negative (B-)">B Negative (B-)</option>
+            <option value="AB Positive (AB+)">AB Positive (AB+)</option>
+            <option value="AB Negative (AB-)">AB Negative (AB-)</option>
+          </select>
+        </div>
+
+        <div class="modal-form-group full-width">
+          <label class="modal-label" for="edit-address">Residential Address</label>
+          <input type="text" class="modal-input" id="edit-address" placeholder="Street, City, State, ZIP" />
+        </div>
+
+        <div class="modal-form-group full-width" style="border-top: 1px solid var(--surface-glass-border); padding-top: var(--space-3); margin-top: var(--space-2);">
+          <span class="modal-label" style="color: var(--accent-cyan);">Emergency Contact Information</span>
+        </div>
+
+        <div class="modal-form-group">
+          <label class="modal-label" for="edit-em-name">Contact Name</label>
+          <input type="text" class="modal-input" id="edit-em-name" placeholder="e.g. Sarah Johnson" />
+        </div>
+
+        <div class="modal-form-group">
+          <label class="modal-label" for="edit-em-relation">Relationship</label>
+          <input type="text" class="modal-input" id="edit-em-relation" placeholder="e.g. Sister, Spouse, Parent" />
+        </div>
+
+        <div class="modal-form-group">
+          <label class="modal-label" for="edit-em-phone">Emergency Phone</label>
+          <input type="tel" class="modal-input" id="edit-em-phone" placeholder="e.g. +1 (555) 890-1234" />
+        </div>
+
+        <div class="modal-form-group">
+          <label class="modal-label" for="edit-em-email">Emergency Email</label>
+          <input type="email" class="modal-input" id="edit-em-email" placeholder="e.g. sarah.j@family.demo" />
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-profile-secondary" id="btn-cancel-edit-profile">Cancel</button>
+        <button type="button" class="btn-profile-primary" id="btn-save-edit-profile">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       5. CHANGE AVATAR MODAL
+       ============================================================ -->
+  <div class="modal-overlay" id="modal-change-avatar" role="dialog" aria-modal="true" aria-labelledby="modal-avatar-title">
+    <div class="modal-container" style="max-width: 480px;">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="profile-card-icon violet">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+          </div>
+          <h3 class="modal-title" id="modal-avatar-title">Change Profile Avatar</h3>
+        </div>
+        <button type="button" class="modal-close-btn" data-modal-close aria-label="Close avatar modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="avatar-preview-area">
+        <div class="avatar-preview-circle" id="avatar-modal-preview">AJ</div>
+        <p style="font-size: var(--text-xs); color: var(--text-muted); margin: 0;">Preview of your current portal avatar</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: var(--space-4); margin-top: var(--space-4);">
+        <!-- File Upload Zone -->
+        <label class="avatar-upload-zone" for="avatar-file-input">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent-cyan); margin-bottom: 6px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          <div style="font-size: var(--text-sm); font-weight: 700; color: var(--text-primary); margin-bottom: 2px;">Upload Custom Image</div>
+          <div style="font-size: var(--text-xs); color: var(--text-muted);">PNG, JPG or WebP (Max 5MB)</div>
+          <input type="file" id="avatar-file-input" accept="image/*" style="display: none;" />
+        </label>
+
+        <!-- Preset Color Styles -->
+        <div>
+          <span class="modal-label" style="text-align: center; display: block; margin-bottom: 8px;">Or Choose a Color Theme</span>
+          <div class="avatar-preset-colors">
+            <button type="button" class="avatar-color-btn" data-color="linear-gradient(135deg, #00D9FF 0%, #3182FF 100%)" style="background: linear-gradient(135deg, #00D9FF, #3182FF);" title="Cyan & Blue"></button>
+            <button type="button" class="avatar-color-btn" data-color="linear-gradient(135deg, #7C4DFF 0%, #C45CFF 100%)" style="background: linear-gradient(135deg, #7C4DFF, #C45CFF);" title="Purple & Violet"></button>
+            <button type="button" class="avatar-color-btn" data-color="linear-gradient(135deg, #22D3A6 0%, #00D9FF 100%)" style="background: linear-gradient(135deg, #22D3A6, #00D9FF);" title="Mint & Cyan"></button>
+            <button type="button" class="avatar-color-btn" data-color="linear-gradient(135deg, #FF5370 0%, #FFB824 100%)" style="background: linear-gradient(135deg, #FF5370, #FFB824);" title="Coral & Amber"></button>
+            <button type="button" class="avatar-color-btn" data-color="linear-gradient(135deg, #3182FF 0%, #7C4DFF 100%)" style="background: linear-gradient(135deg, #3182FF, #7C4DFF);" title="Royal Blue & Purple"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer" style="justify-content: space-between;">
+        <button type="button" class="btn-profile-secondary" id="btn-reset-avatar-initials" style="font-size: var(--text-xs); color: var(--text-muted);">Reset to Initials</button>
+        <button type="button" class="btn-profile-secondary" data-modal-close>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Patient Profile Controller -->
+  <script type="module" src="js/patient/profile.js"></script>
+
+</body>
+</html>

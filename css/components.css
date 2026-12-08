@@ -1,0 +1,381 @@
+/* ============================================================
+   MEDINEXUS DESIGN SYSTEM — SHARED UI COMPONENTS
+   Phase 2.1 Visual Redesign (Reference Design System)
+   ============================================================ */
+
+/* 1. BUTTONS */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-normal);
+  white-space: nowrap;
+  user-select: none;
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* Primary CTA: Electric Blue to Violet */
+.btn-primary {
+  background: var(--accent-gradient);
+  color: #FFFFFF;
+  box-shadow: var(--glow-button);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 6px 28px rgba(79, 140, 255, 0.55), 0 0 35px rgba(139, 92, 246, 0.4);
+  transform: translateY(-2px);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn-secondary {
+  background: rgba(17, 28, 51, 0.65);
+  color: var(--text-primary);
+  border: 1px solid var(--surface-glass-border);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+}
+
+.btn-secondary:hover {
+  background: rgba(26, 44, 82, 0.85);
+  border-color: rgba(0, 229, 255, 0.4);
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+  transform: translateY(-2px);
+  color: #FFFFFF;
+}
+
+.btn-cyan {
+  background: var(--accent-gradient-cyan);
+  color: #070B17;
+  font-weight: 700;
+  box-shadow: 0 4px 20px rgba(0, 229, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-cyan:hover {
+  box-shadow: 0 6px 28px rgba(0, 229, 255, 0.6);
+  transform: translateY(-2px);
+  color: #070B17;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent-cyan);
+  border: 1px solid rgba(0, 229, 255, 0.4);
+}
+
+.btn-outline:hover {
+  background: rgba(0, 229, 255, 0.1);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 0.5rem 1rem;
+}
+
+.btn-ghost:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: var(--text-xs);
+  border-radius: var(--radius-sm);
+}
+
+.btn-lg {
+  padding: 0.95rem 2rem;
+  font-size: var(--text-base);
+  border-radius: var(--radius-lg);
+}
+
+.btn-icon-circle {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 2. BADGES & STATUS PILLS */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.badge-ai {
+  background: rgba(139, 92, 246, 0.15);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  color: #C4B5FD;
+  box-shadow: 0 0 14px rgba(139, 92, 246, 0.2);
+}
+
+.badge-cyan {
+  background: rgba(0, 229, 255, 0.12);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  color: var(--accent-cyan);
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.2);
+}
+
+.badge-demo {
+  background: rgba(79, 140, 255, 0.12);
+  border: 1px solid rgba(79, 140, 255, 0.3);
+  color: #93C5FD;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.badge-success {
+  background: var(--status-success-bg);
+  border: 1px solid rgba(34, 211, 166, 0.35);
+  color: var(--status-success);
+  box-shadow: 0 0 14px rgba(34, 211, 166, 0.2);
+}
+
+.badge-warning {
+  background: var(--status-warning-bg);
+  border: 1px solid rgba(255, 184, 36, 0.35);
+  color: var(--status-warning);
+}
+
+.badge-danger {
+  background: var(--status-danger-bg);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: var(--status-danger);
+}
+
+.badge-info {
+  background: var(--status-info-bg);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  color: var(--status-info);
+}
+
+/* 3. PULSE STATUS DOTS */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  display: inline-block;
+}
+
+.status-dot-pulse {
+  position: relative;
+}
+
+.status-dot-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: var(--radius-full);
+  border: 2px solid currentColor;
+  opacity: 0.75;
+  animation: pulsePing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.status-dot-success {
+  background-color: var(--status-success);
+  color: var(--status-success);
+}
+
+.status-dot-cyan {
+  background-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+.status-dot-warning {
+  background-color: var(--status-warning);
+  color: var(--status-warning);
+}
+
+.status-dot-danger {
+  background-color: var(--status-danger);
+  color: var(--status-danger);
+}
+
+.status-dot-info {
+  background-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+/* 4. SKELETON LOADER FOUNDATION */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.8s infinite;
+  border-radius: var(--radius-sm);
+}
+
+.skeleton-text {
+  height: 1rem;
+  margin-bottom: var(--space-2);
+}
+
+.skeleton-circle {
+  border-radius: var(--radius-full);
+}
+
+/* 5. EMPTY STATE FOUNDATION */
+.empty-state {
+  text-align: center;
+  padding: var(--space-12) var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--surface-glass-card);
+  border: 1px dashed var(--surface-glass-border);
+}
+
+.empty-state-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto var(--space-4);
+  color: var(--accent-cyan);
+  opacity: 0.8;
+}
+
+/* 6. MODAL OVERLAY FOUNDATION */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 11, 23, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-normal);
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 540px;
+  background: var(--bg-surface);
+  border: 1px solid var(--surface-glass-border-cyan);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl), var(--glow-cyan);
+  overflow: hidden;
+  transform: translateY(20px) scale(0.96);
+  transition: all var(--transition-smooth);
+}
+
+.modal-overlay.active .modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+/* ============================================================
+   LIGHT THEME OVERRIDES — COMPONENTS
+   ============================================================ */
+[data-theme="light"] .btn-secondary {
+  background: #FFFFFF;
+  color: var(--text-primary);
+  border: 1px solid var(--surface-glass-border);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="light"] .btn-secondary:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="light"] .btn-outline {
+  background: transparent;
+  color: var(--accent-primary);
+  border: 1px solid var(--accent-primary);
+}
+
+[data-theme="light"] .btn-outline:hover {
+  background: rgba(22, 119, 255, 0.08);
+  border-color: var(--accent-primary);
+}
+
+[data-theme="light"] .btn-ghost {
+  color: var(--text-secondary);
+}
+
+[data-theme="light"] .btn-ghost:hover {
+  color: var(--text-primary);
+  background: rgba(15, 31, 61, 0.05);
+}
+
+[data-theme="light"] .badge-cyan {
+  background: rgba(0, 184, 217, 0.12);
+  color: #0088A3;
+  border-color: rgba(0, 184, 217, 0.3);
+}
+
+[data-theme="light"] .badge-blue {
+  background: rgba(22, 119, 255, 0.1);
+  color: var(--accent-primary);
+  border-color: rgba(22, 119, 255, 0.25);
+}
+
+[data-theme="light"] .badge-purple {
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--accent-violet);
+  border-color: rgba(99, 102, 241, 0.25);
+}
+
+[data-theme="light"] .badge-success {
+  background: var(--status-success-bg);
+  color: var(--status-success);
+  border-color: rgba(14, 159, 110, 0.3);
+}
+
+[data-theme="light"] .badge-warning {
+  background: var(--status-warning-bg);
+  color: var(--status-warning);
+  border-color: rgba(217, 119, 6, 0.3);
+}
+
+[data-theme="light"] .badge-danger {
+  background: var(--status-danger-bg);
+  color: var(--status-danger);
+  border-color: rgba(224, 36, 36, 0.3);
+}
+

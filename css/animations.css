@@ -1,0 +1,181 @@
+/* ============================================================
+   MEDINEXUS DESIGN SYSTEM — MASTER ANIMATION SYSTEM
+   Phase 2.1 UI Repair (Subtle, Non-Intrusive, Zero Layout Shift)
+   ============================================================ */
+
+/* 1. FLOATING KEYFRAMES FOR SHOWCASE CARDS */
+@keyframes floatSmooth {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes floatSmoothOffset {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.anim-float {
+  animation: floatSmooth 5s ease-in-out infinite;
+}
+
+.anim-float-delayed {
+  animation: floatSmoothOffset 5.5s ease-in-out infinite;
+  animation-delay: -1.5s;
+}
+
+.anim-float-slow {
+  animation: floatSmooth 6s ease-in-out infinite;
+  animation-delay: -3s;
+}
+
+.anim-float-reverse {
+  animation: floatSmoothOffset 6.5s ease-in-out infinite;
+  animation-delay: -4s;
+}
+
+/* 2. HOLOGRAPHIC AI MEDICAL ORB GLOW & PULSE */
+@keyframes orbPulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 25px rgba(0, 229, 255, 0.4), 0 0 45px rgba(79, 140, 255, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(0, 229, 255, 0.6), 0 0 60px rgba(79, 140, 255, 0.4);
+  }
+}
+
+@keyframes pedestalGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(0, 229, 255, 0.45);
+  }
+}
+
+@keyframes ringRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ringRotateReverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.anim-orb-glow {
+  animation: orbPulseGlow 3.5s ease-in-out infinite;
+}
+
+.anim-pedestal-glow {
+  animation: pedestalGlow 3.5s ease-in-out infinite;
+}
+
+.anim-ring-rotate {
+  animation: ringRotate 24s linear infinite;
+}
+
+.anim-ring-rotate-reverse {
+  animation: ringRotateReverse 30s linear infinite;
+}
+
+/* 3. HEARTBEAT / ECG CONTINUOUS SIGNAL */
+@keyframes ecgLineMotion {
+  0% {
+    stroke-dashoffset: 600;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.anim-ecg-path {
+  stroke-dasharray: 300;
+  animation: ecgLineMotion 3s linear infinite;
+}
+
+/* 4. STATUS DOT PING */
+@keyframes pulsePing {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* 5. SKELETON SHIMMER */
+@keyframes skeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* 6. TOAST SLIDE IN */
+@keyframes toastSlideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* 7. SCROLL FADE UP */
+.fade-up-element {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-up-element.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 8. PREFERS-REDUCED-MOTION (WCAG 2.1 AA Compliance) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .anim-float,
+  .anim-float-delayed,
+  .anim-float-slow,
+  .anim-float-reverse,
+  .anim-orb-glow,
+  .anim-pedestal-glow,
+  .anim-ring-rotate,
+  .anim-ring-rotate-reverse,
+  .anim-ecg-path {
+    animation: none !important;
+  }
+
+  .fade-up-element {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

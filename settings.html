@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Medinexus Settings — Manage your account, preferences, privacy and Medinexus experience.">
+  <meta name="theme-color" content="#030914">
+  <title>Settings | Medinexus — Smart Doctor Connect</title>
+
+  <!-- Instant Flash-Free Theme Initialization -->
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('medinexus-theme') || 'dark';
+        if (t === 'system') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/pages/patient.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/modals.css">
+  <link rel="stylesheet" href="css/toast.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/pages/settings.css">
+
+  <style>
+    .hidden-btn { display: none !important; }
+    .density-compact .settings-section-body { padding: var(--space-4); }
+    .density-compact .settings-row { padding: var(--space-2) 0; }
+    .reduce-animations * { transition: none !important; animation: none !important; }
+    .larger-text { font-size: 18px; }
+    .high-contrast { filter: contrast(1.15); }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================ SIDEBAR ============================================================ -->
+  <aside class="app-sidebar" id="app-sidebar" aria-label="Patient Portal Navigation">
+    <button type="button" class="sidebar-close-btn" id="btn-sidebar-close" aria-label="Close navigation drawer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+
+    <div class="sidebar-top">
+      <a href="patient-dashboard.html" class="sidebar-brand" aria-label="Medinexus Dashboard Home">
+        <div class="sidebar-logo-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"></path><circle cx="12" cy="12" r="3" fill="#030712" stroke="none"></circle></svg>
+        </div>
+        <div class="sidebar-brand-text">
+          <span class="sidebar-brand-title">MEDINEXUS</span>
+          <span class="sidebar-brand-subtitle">Smart Doctor Connect</span>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav-section" aria-label="Main Menu">
+        <span class="sidebar-nav-label">Clinical Core</span>
+
+        <a href="patient-dashboard.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span>Dashboard</span>
+          </div>
+        </a>
+
+        <a href="ai-assistant.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path><line x1="8" y1="16" x2="8.01" y2="16"></line><line x1="16" y1="16" x2="16.01" y2="16"></line></svg>
+            <span>Medinexus AI</span>
+          </div>
+        </a>
+
+        <a href="doctors.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <span>Find a Doctor</span>
+          </div>
+        </a>
+
+        <a href="appointments.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <span>Appointments</span>
+          </div>
+        </a>
+
+        <a href="health-timeline.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+            <span>Health Records</span>
+          </div>
+        </a>
+
+        <span class="sidebar-nav-label" style="margin-top:12px;">Care Services</span>
+
+        <a href="prescriptions.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 20.5L3.5 13.5C1.5 11.5 1.5 8.5 3.5 6.5C5.5 4.5 8.5 4.5 10.5 6.5L17.5 13.5C19.5 15.5 19.5 18.5 17.5 20.5C15.5 22.5 12.5 22.5 10.5 20.5Z"></path><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"></line></svg>
+            <span>Prescriptions</span>
+          </div>
+        </a>
+
+        <a href="lab-reports.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.31M14 2v7.31M8.5 2h7M14 9.3a6.5 6.5 0 1 1-4 0"></path></svg>
+            <span>Lab Reports</span>
+          </div>
+        </a>
+
+        <a href="telemedicine.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+            <span>Telemedicine</span>
+          </div>
+        </a>
+
+        <a href="notifications.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span>Notifications</span>
+          </div>
+          <span class="sidebar-nav-badge"></span>
+        </a>
+
+        <a href="patient-profile.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span>Profile</span>
+          </div>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="settings.html" class="sidebar-nav-item active" aria-current="page">
+        <div class="sidebar-nav-item-content">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>Settings</span>
+        </div>
+      </a>
+      <button type="button" class="sidebar-nav-item sidebar-btn-logout btn-logout-trigger">
+        <div class="sidebar-nav-item-content">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <span>Logout</span>
+        </div>
+      </button>
+    </div>
+  </aside>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+  <!-- ============================================================ MAIN LAYOUT ============================================================ -->
+  <div class="patient-dashboard-layout">
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+      <div class="header-left">
+        <button type="button" class="hamburger-mobile-btn" id="btn-hamburger-menu" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="header-greeting-group">
+          <h1 class="header-greeting-title" style="font-size:1.1rem;">Settings</h1>
+          <p class="header-greeting-sub">Manage your account, preferences, and Medinexus experience.</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="header-notif-wrapper">
+          <button type="button" class="header-notif-btn" id="btn-header-notif" aria-label="View notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span class="notif-pulse-dot" aria-hidden="true"></span>
+          </button>
+          <div class="header-notif-dropdown" id="header-notif-dropdown" role="menu">
+            <!-- Rendered by js/notifications.js -->
+          </div>
+        </div>
+        <a href="patient-profile.html" class="header-user-badge" aria-label="Patient Profile">
+          <div class="header-avatar-circle" aria-hidden="true">
+            <span>AJ</span>
+            <span class="header-avatar-online" title="Active"></span>
+          </div>
+          <div class="header-user-info">
+            <span class="header-user-name" id="header-badge-name">Alex Johnson</span>
+            <span class="header-user-id" id="header-badge-id">MN-10284</span>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <!-- ============================================================ MAIN CONTENT ============================================================ -->
+    <main class="settings-main" id="settings-main" role="main">
+
+      <!-- Page Header -->
+      <div class="settings-page-header">
+        <div class="settings-page-title-group">
+          <div class="settings-page-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          </div>
+          <div>
+            <h2 class="settings-page-title">Settings</h2>
+            <p class="settings-page-subtitle">Manage your account, preferences, privacy and Medinexus experience.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Category Nav -->
+      <div class="settings-nav-mobile" role="navigation" aria-label="Settings categories">
+        <a class="settings-nav-mobile-item active" data-section="section-account" href="#section-account">Account</a>
+        <a class="settings-nav-mobile-item" data-section="section-notifications" href="#section-notifications">Notifications</a>
+        <a class="settings-nav-mobile-item" data-section="section-appearance" href="#section-appearance">Appearance</a>
+        <a class="settings-nav-mobile-item" data-section="section-ai" href="#section-ai">AI</a>
+        <a class="settings-nav-mobile-item" data-section="section-privacy" href="#section-privacy">Privacy</a>
+        <a class="settings-nav-mobile-item" data-section="section-security" href="#section-security">Security</a>
+        <a class="settings-nav-mobile-item" data-section="section-health-prefs" href="#section-health-prefs">Health</a>
+        <a class="settings-nav-mobile-item" data-section="section-accessibility" href="#section-accessibility">Accessibility</a>
+        <a class="settings-nav-mobile-item" data-section="section-data" href="#section-data">Data</a>
+        <a class="settings-nav-mobile-item" data-section="section-services" href="#section-services">Services</a>
+        <a class="settings-nav-mobile-item" data-section="section-help" href="#section-help">Help</a>
+        <a class="settings-nav-mobile-item" data-section="section-about" href="#section-about">About</a>
+      </div>
+
+      <!-- Two-column layout -->
+      <div class="settings-layout">
+
+        <!-- Left: Category Nav -->
+        <nav class="settings-nav" aria-label="Settings categories">
+          <button class="settings-nav-item active" data-section="section-account">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            Account
+          </button>
+          <button class="settings-nav-item" data-section="section-notifications">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            Notifications
+          </button>
+          <button class="settings-nav-item" data-section="section-appearance">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            Appearance
+          </button>
+          <button class="settings-nav-item" data-section="section-ai">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path><line x1="8" y1="16" x2="8.01" y2="16"></line><line x1="16" y1="16" x2="16.01" y2="16"></line></svg>
+            Medinexus AI
+          </button>
+          <button class="settings-nav-item" data-section="section-privacy">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Privacy
+          </button>
+          <button class="settings-nav-item" data-section="section-security">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            Security
+          </button>
+          <button class="settings-nav-item" data-section="section-health-prefs">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+            Health Preferences
+          </button>
+          <button class="settings-nav-item" data-section="section-accessibility">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="4" r="2"></circle><path d="M12 6c-4 0-7 3.1-7 7 0 .9.2 1.8.5 2.6L12 12l6.5 3.6c.3-.8.5-1.7.5-2.6 0-3.9-3-7-7-7z"></path><path d="M8 22l4-10 4 10"></path></svg>
+            Accessibility
+          </button>
+          <button class="settings-nav-item" data-section="section-data">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+            Data &amp; Storage
+          </button>
+          <button class="settings-nav-item" data-section="section-services">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+            Connected Services
+          </button>
+          <div class="settings-nav-divider"></div>
+          <button class="settings-nav-item" data-section="section-help">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            Help &amp; Support
+          </button>
+          <button class="settings-nav-item" data-section="section-about">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            About
+          </button>
+        </nav>
+
+        <!-- Right: Settings Sections -->
+        <div class="settings-content">
+
+          <!-- ======================================================
+               SECTION 1: ACCOUNT & PROFILE
+               ====================================================== -->
+          <section class="settings-section" id="section-account" aria-labelledby="section-account-title">
+            <div class="settings-section-header">
+              <div class="settings-section-icon cyan" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              </div>
+              <div>
+                <h3 class="settings-section-title" id="section-account-title">Account &amp; Profile</h3>
+                <p class="settings-section-desc">Manage your personal information and emergency contact details.</p>
+              </div>
+            </div>
+            <div class="settings-section-body">
+
+              <!-- Avatar -->
+              <div class="settings-avatar-area">
+                <div class="settings-avatar-circle" id="settings-avatar-circle" aria-hidden="true">
+                  <span id="settings-avatar-initials">AJ</span>
+                  <span class="settings-avatar-online" title="Active"></span>
+                </div>
+                <div class="settings-avatar-info">
+                  <h3 id="settings-avatar-name">Alex Johnson</h3>
+                  <p id="settings-avatar-patient-id">MN-10284</p>
+                  <button type="button" class="btn-change-avatar" id="btn-change-avatar">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    Change Avatar
+                  </button>
+                </div>
+                <div style="margin-left:auto;">
+                  <button type="button" class="btn-settings btn-settings-outline" id="btn-edit-profile">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                    Edit Profile
+                  </button>
+                </div>
+              </div>
+
+              <!-- Form -->
+              <form id="account-form" novalidate>
+                <div class="settings-form-grid">
+                  <div class="settings-form-group">
+                    <label class="settings-label" for="acc-name">Full Name</label>
+                    <input class="settings-input" type="text" id="acc-name" name="name" autocomplete="name" disabled>
+                    <span class="settings-field-error" id="err-acc-name"></span>
+                  </div>
+                  <div class="settings-form-group">
+                    <label class="settings-label" for="acc-email">Email Address</label>
+                    <input class="settings-input" type="email" id="acc-email" name="email" autocomplete="email" disabled>
+                    <span class="settings-field-error" id="err-acc-email"></span>
+                  </div>
+                  <div class="settings-form-group">
+                    <label class="settings-label" for="acc-phone">Phone Number</label>
+                    <input class="settings-input" type="tel" id="acc-phone" name="phone" autocomplete="tel" disabled>
+                    <span class="settings-field-error" id="err-acc-phone"></span>
+                  </div>
+                  <div class="settings-form-group">
+                    <label class="settings-label" for="acc-dob">Date of Birth</label>
+                    <input class="settings-input" type="date" id="acc-dob" name="dob" disabled>
+                  </div>
+                  <div class="settings-form-group">
+                    <label class="settings-label" for="acc-gender">Gender</label>
+                    <select class="settings-select" id="acc-gender" name="gender" disabled>
+                      <option value="male">Male</option>
+                      <option value="female">Female</option>
+                      <option value="nonbinary">Non-binary</option>
+                      <option value="prefer-not">Prefer not to say</option>
+                    </select>
+                  </div>
+
+                  <!-- Emergency Contact -->
+                  <div class="settings-form-group full-width" style="margin-top:var(--space-2);">
+                    <label class="settings-label" style="color:var(--accent-cyan); font-size:0.7rem;">Emergency Contact</label>
+                  </div>
+                  <div class="settings-form-group">
+                    <label class="settings-label" for="acc-emergency-name">Contact Name</label>
+                    <input class="settings-input" type="text" id="acc-emergency-name" name="emergencyName" disabled>
+                  </div>
+                  <div class="settings-form-group">
+                    <label class="settings-label" for="acc-emergency-relation">Relationship</label>
+                    <input class="settings-input" type="text" id="acc-emergency-relation" name="emergencyRelation" disabled>
+                  </div>
+                  <div class="settings-form-group">
+                    <label class="settings-label" for="acc-emergency-phone">Contact Phone</label>
+                    <input class="settings-input" type="tel" id="acc-emergency-phone" name="emergencyPhone" disabled>
+                  </div>
+                </div>
+
+                <div class="settings-form-actions hidden-btn" id="settings-account-actions">
+                  <button type="button" class="btn-settings btn-settings-primary" id="btn-save-profile">Save Changes</button>
+                  <button type="button" class="btn-settings btn-settings-ghost" id="btn-cancel-profile">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- ======================================================
+               SECTION 2: NOTIFICATIONS
+               ====================================================== -->
+          <section class="settings-section" id="section-notifications" aria-labelledby="section-notif-title">
+            <div class="settings-section-header">
+              <div class="settings-section-icon blue" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+              </div>
+              <div>
+                <h3 class="settings-section-title" id="section-notif-title">Notification Settings</h3>
+                <p class="settings-section-desc">Control how and when Medinexus notifies you about your health care.</p>
+              </div>
+            </div>
+            <div class="settings-section-body">
+              <div class="settings-bulk-actions">
+                <button type="button" class="btn-settings btn-settings-primary" id="btn-notif-enable-all">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Enable All
+                </button>
+                <button type="button" class="btn-settings btn-settings-secondary" id="btn-notif-disable-all">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                  Disable All
+                </button>
+              </div>
+
+              <!-- 1. CLINICAL ALERTS -->
+              <div class="settings-group-header">
+                <span class="settings-group-title">CLINICAL ALERTS</span>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Appointment Reminders</span>
+                  <span class="settings-row-label-desc">Reminders before scheduled appointments with your doctor.</span>
+                </div>
+                <label class="toggle-switch" title="Appointment reminders">
+                  <input type="checkbox" id="notif-toggle-appointmentReminders" aria-label="Appointment reminders">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Doctor Consultation Reminders</span>
+                  <span class="settings-row-label-desc">Alerts before telemedicine and in-person consultation sessions.</span>
+                </div>
+                <label class="toggle-switch" title="Doctor consultation reminders">
+                  <input type="checkbox" id="notif-toggle-doctorConsultation" aria-label="Doctor consultation reminders">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Medication Reminders</span>
+                  <span class="settings-row-label-desc">Alerts for scheduled medications and prescription refills.</span>
+                </div>
+                <label class="toggle-switch" title="Medication reminders">
+                  <input type="checkbox" id="notif-toggle-medicationReminders" aria-label="Medication reminders">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Lab Report Notifications</span>
+                  <span class="settings-row-label-desc">Notified when your lab results are ready to review.</span>
+                </div>
+                <label class="toggle-switch" title="Lab report notifications">
+                  <input type="checkbox" id="notif-toggle-labReports" aria-label="Lab report notifications">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Health Record Updates</span>
+                  <span class="settings-row-label-desc">Notifications when your doctor updates your health records.</span>
+                </div>
+                <label class="toggle-switch" title="Health record updates">
+                  <input type="checkbox" id="notif-toggle-healthRecords" aria-label="Health record updates">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Health Timeline Updates</span>
+                  <span class="settings-row-label-desc">Alerts when new events are added to your health timeline.</span>
+                </div>
+                <label class="toggle-switch" title="Health timeline updates">
+                  <input type="checkbox" id="notif-toggle-timelineUpdates" aria-label="Health timeline updates">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Medinexus AI Notifications</span>
+                  <span class="settings-row-label-desc">Updates and important notifications from Medinexus AI.</span>
+                </div>
+                <label class="toggle-switch" title="Medinexus AI notifications">
+                  <input type="checkbox" id="notif-toggle-aiNotifications" aria-label="Medinexus AI notifications">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+
+              <!-- 2. COMMUNICATION PREFERENCES -->
+              <div class="settings-group-header" style="margin-top: var(--space-5);">
+                <span class="settings-group-title">COMMUNICATION PREFERENCES</span>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Email Notifications</span>
+                  <span class="settings-row-label-desc">Receive clinical reports and appointment summaries in your email inbox.</span>
+                </div>
+                <label class="toggle-switch" title="Email notifications">
+                  <input type="checkbox" id="notif-toggle-emailNotifications" aria-label="Email notifications">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">SMS Notifications</span>
+                  <span class="settings-row-label-desc">Receive urgent SMS alerts and one-time verification codes on your phone.</span>
+                </div>
+                <label class="toggle-switch" title="SMS notifications">
+                  <input type="checkbox" id="notif-toggle-smsNotifications" aria-label="SMS notifications">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Push Notifications</span>
+                  <span class="settings-row-label-desc">Receive instant web and browser push notifications on your active device.</span>
+                </div>
+                <label class="toggle-switch" title="Push notifications">
+                  <input type="checkbox" id="notif-toggle-pushNotifications" aria-label="Push notifications">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+
+              <!-- 3. SECURITY & ACCOUNT ALERTS -->
+              <div class="settings-group-header" style="margin-top: var(--space-5);">
+                <span class="settings-group-title">SECURITY & ACCOUNT ALERTS</span>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Login Activity Alerts</span>
+                  <span class="settings-row-label-desc">Receive immediate security alerts when a new device logs into your account.</span>
+                </div>
+                <label class="toggle-switch" title="Login activity alerts">
+                  <input type="checkbox" id="notif-toggle-loginActivity" aria-label="Login activity alerts">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Password Change Alerts</span>
+                  <span class="settings-row-label-desc">Alerts whenever your password or authentication credentials are modified.</span>
+                </div>
+                <label class="toggle-switch" title="Password change alerts">
+                  <input type="checkbox" id="notif-toggle-passwordChange" aria-label="Password change alerts">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Account Security Alerts</span>
+                  <span class="settings-row-label-desc">Immediate alerts for high-priority account security events and policy changes.</span>
+                </div>
+                <label class="toggle-switch" title="Account security alerts">
+                  <input type="checkbox" id="notif-toggle-securityAlerts" aria-label="Account security alerts">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+
+              <!-- Section Footer: Save Changes & Reset to Default -->
+              <div class="settings-section-footer" style="margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--surface-glass-border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3);">
+                <button type="button" class="btn-settings btn-settings-primary" id="btn-save-notif-settings">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                  <span>Save Changes</span>
+                </button>
+                <button type="button" class="btn-settings btn-settings-secondary" id="btn-reset-notif-settings">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                  <span>Reset to Default</span>
+                </button>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- ======================================================
+               SECTION 3: APPEARANCE
+               ====================================================== -->
+          <section class="settings-section" id="section-appearance" aria-labelledby="section-appearance-title">
+            <div class="settings-section-header">
+              <div class="settings-section-icon amber" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line></svg>
+              </div>
+              <div>
+                <h3 class="settings-section-title" id="section-appearance-title">Appearance</h3>
+                <p class="settings-section-desc">Customize how Medinexus looks and feels for you.</p>
+              </div>
+            </div>
+            <div class="settings-section-body">
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Theme</span>
+                  <span class="settings-row-label-desc">Choose your preferred color theme. Dark is the default Medinexus experience.</span>
+                </div>
+                <div class="settings-row-control">
+                  <div class="settings-radio-group">
+                    <label class="settings-radio-card">
+                      <input type="radio" name="theme" value="dark">
+                      <span class="settings-radio-label">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                        Dark
+                      </span>
+                    </label>
+                    <label class="settings-radio-card">
+                      <input type="radio" name="theme" value="light">
+                      <span class="settings-radio-label">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line></svg>
+                        Light
+                      </span>
+                    </label>
+                    <label class="settings-radio-card">
+                      <input type="radio" name="theme" value="system">
+                      <span class="settings-radio-label">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                        System
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Text Size</span>
+                  <span class="settings-row-label-desc">Adjust the base text size across the application.</span>
+                </div>
+                <div class="settings-row-control">
+                  <div class="settings-radio-group">
+                    <label class="settings-radio-card">
+                      <input type="radio" name="textSize" value="small">
+                      <span class="settings-radio-label" style="font-size:0.75rem;">Small</span>
+                    </label>
+                    <label class="settings-radio-card">
+                      <input type="radio" name="textSize" value="medium">
+                      <span class="settings-radio-label">Medium</span>
+                    </label>
+                    <label class="settings-radio-card">
+                      <input type="radio" name="textSize" value="large">
+                      <span class="settings-radio-label" style="font-size:1rem;">Large</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Interface Density</span>
+                  <span class="settings-row-label-desc">Control the amount of spacing and padding in the interface.</span>
+                </div>
+                <div class="settings-row-control">
+                  <div class="settings-radio-group">
+                    <label class="settings-radio-card">
+                      <input type="radio" name="density" value="comfortable">
+                      <span class="settings-radio-label">Comfortable</span>
+                    </label>
+                    <label class="settings-radio-card">
+                      <input type="radio" name="density" value="compact">
+                      <span class="settings-radio-label">Compact</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="settings-row" style="border-bottom:none;">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Animations</span>
+                  <span class="settings-row-label-desc">Reduce motion if you prefer a calmer interface experience.</span>
+                </div>
+                <div class="settings-row-control">
+                  <div class="settings-radio-group">
+                    <label class="settings-radio-card">
+                      <input type="radio" name="animations" value="full">
+                      <span class="settings-radio-label">Full</span>
+                    </label>
+                    <label class="settings-radio-card">
+                      <input type="radio" name="animations" value="reduced">
+                      <span class="settings-radio-label">Reduced</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ======================================================
+               SECTION 4: MEDINEXUS AI
+               ====================================================== -->
+          <section class="settings-section" id="section-ai" aria-labelledby="section-ai-title">
+            <div class="settings-section-header">
+              <div class="settings-section-icon violet" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path><line x1="8" y1="16" x2="8.01" y2="16"></line><line x1="16" y1="16" x2="16.01" y2="16"></line></svg>
+              </div>
+              <div>
+                <h3 class="settings-section-title" id="section-ai-title">Medinexus AI Settings</h3>
+                <p class="settings-section-desc">Configure your Medinexus AI health assistant experience.</p>
+              </div>
+            </div>
+            <div class="settings-section-body">
+              <div class="settings-modal-info" style="margin-bottom:var(--space-5);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; color:var(--accent-cyan);"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                <span>Medinexus AI uses the Gemini API. API credentials are managed securely on the server and are never exposed in the frontend.</span>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Enable Medinexus AI</span>
+                  <span class="settings-row-label-desc">Allow the AI health assistant to provide guidance and insights.</span>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="ai-toggle-enabled" aria-label="Enable Medinexus AI">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">AI Safety Notices</span>
+                  <span class="settings-row-label-desc">Show safety disclaimers reminding you that AI is not a substitute for medical advice.</span>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="ai-toggle-safetyNotices" aria-label="AI safety notices">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Save Conversation History</span>
+                  <span class="settings-row-label-desc">Store AI conversation history locally on this device.</span>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="ai-toggle-saveHistory" aria-label="Save AI conversation history">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">AI Response Style</span>
+                  <span class="settings-row-label-desc">Control the level of detail in Medinexus AI health responses.</span>
+                </div>
+                <div class="settings-radio-group">
+                  <label class="settings-radio-card">
+                    <input type="radio" name="aiResponseStyle" value="concise">
+                    <span class="settings-radio-label">Concise</span>
+                  </label>
+                  <label class="settings-radio-card">
+                    <input type="radio" name="aiResponseStyle" value="balanced">
+                    <span class="settings-radio-label">Balanced</span>
+                  </label>
+                  <label class="settings-radio-card">
+                    <input type="radio" name="aiResponseStyle" value="detailed">
+                    <span class="settings-radio-label">Detailed</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="settings-row" style="border-bottom:none;">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">AI Language Preference</span>
+                  <span class="settings-row-label-desc">Language used for AI health assistant responses.</span>
+                </div>
+                <select class="settings-select" id="ai-language" style="width:160px;">
+                  <option value="app">Same as Application</option>
+                  <option value="english">English</option>
+                </select>
+              </div>
+
+              <div class="settings-form-actions">
+                <button type="button" class="btn-settings btn-settings-secondary" id="btn-clear-ai-history">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                  Clear Conversation History
+                </button>
+                <button type="button" class="btn-settings btn-settings-ghost" id="btn-reset-ai-prefs">Reset AI Preferences</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ======================================================
+               SECTION 5: PRIVACY
+               ====================================================== -->
+          <section class="settings-section" id="section-privacy" aria-labelledby="section-privacy-title">
+            <div class="settings-section-header">
+              <div class="settings-section-icon green" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              </div>
+              <div>
+                <h3 class="settings-section-title" id="section-privacy-title">Privacy Settings</h3>
+                <p class="settings-section-desc">Control how your health and usage data is used within Medinexus.</p>
+              </div>
+            </div>
+            <div class="settings-section-body">
+              <div class="settings-modal-info" style="margin-bottom:var(--space-5);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; color:var(--accent-cyan);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                <span>Medinexus is a college/demo application. All data is stored locally on your device and is not transmitted to external servers for personal health use.</span>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Share Health Data</span>
+                  <span class="settings-row-label-desc">Allow personalized health insights based on your anonymized health data.</span>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="priv-toggle-shareHealthData" aria-label="Share health data">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Anonymous Usage Analytics</span>
+                  <span class="settings-row-label-desc">Share anonymous usage data to help improve the Medinexus experience.</span>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="priv-toggle-shareAnalytics" aria-label="Share analytics">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Personalized Recommendations</span>
+                  <span class="settings-row-label-desc">Receive personalized health and doctor recommendations based on your profile.</span>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="priv-toggle-personalizedRecs" aria-label="Personalized recommendations">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Remember My Preferences</span>
+                  <span class="settings-row-label-desc">Save and restore your settings and filters across sessions.</span>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="priv-toggle-rememberPrefs" aria-label="Remember preferences">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+              <div class="settings-row" style="border-bottom:none;">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Allow Personalized Content</span>
+                  <span class="settings-row-label-desc">Enable content tailored to your health profile and history.</span>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="priv-toggle-personalizedContent" aria-label="Personalized content">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+
+              <div class="settings-form-actions">
+                <button type="button" class="btn-settings btn-settings-ghost" id="btn-reset-privacy">Reset Privacy Preferences</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ======================================================
+               SECTION 6: SECURITY
+               ====================================================== -->
+          <section class="settings-section" id="section-security" aria-labelledby="section-security-title">
+            <div class="settings-section-header">
+              <div class="settings-section-icon red" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              </div>
+              <div>
+                <h3 class="settings-section-title" id="section-security-title">Security Settings</h3>
+                <p class="settings-section-desc">Manage your password, two-factor authentication, and session activity.</p>
+              </div>
+            </div>
+            <div class="settings-section-body">
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Two-Factor Authentication (2FA)</span>
+                  <span class="settings-row-label-desc">Add an extra layer of security to your Medinexus account.</span>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="security-toggle-2fa" aria-label="Enable two-factor authentication">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+
+              <div class="settings-row" style="border-bottom:none; flex-wrap:wrap; gap:var(--space-3);">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Password &amp; Sessions</span>
+                  <span class="settings-row-label-desc">Change your password or review account session activity.</span>
+                </div>
+                <div style="display:flex; gap:var(--space-3); flex-wrap:wrap;">
+                  <button type="button" class="btn-settings btn-settings-primary" id="btn-change-password">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    Change Password
+                  </button>
+                  <button type="button" class="btn-settings btn-settings-secondary" id="btn-view-login-activity">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                    Login Activity
+                  </button>
+                  <button type="button" class="btn-settings btn-settings-secondary" id="btn-manage-sessions">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                    Active Sessions
+                  </button>
+                  <button type="button" class="btn-settings btn-settings-danger" id="btn-sign-out-all">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                    Sign Out All Devices
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ======================================================
+               SECTION 7: HEALTH PREFERENCES
+               ====================================================== -->
+          <section class="settings-section" id="section-health-prefs" aria-labelledby="section-hp-title">
+            <div class="settings-section-header">
+              <div class="settings-section-icon green" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+              </div>
+              <div>
+                <h3 class="settings-section-title" id="section-hp-title">Health Preferences</h3>
+                <p class="settings-section-desc">Set your preferred measurement units, language, and health reminders.</p>
+              </div>
+            </div>
+            <div class="settings-section-body">
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Measurement Units</span>
+                </div>
+                <div class="settings-radio-group">
+                  <label class="settings-radio-card"><input type="radio" name="hpUnits" value="metric"><span class="settings-radio-label">Metric</span></label>
+                  <label class="settings-radio-card"><input type="radio" name="hpUnits" value="imperial"><span class="settings-radio-label">Imperial</span></label>
+                </div>
+              </div>
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Temperature</span>
+                </div>
+                <div class="settings-radio-group">
+                  <label class="settings-radio-card"><input type="radio" name="hpTemperature" value="celsius"><span class="settings-radio-label">Celsius (°C)</span></label>
+                  <label class="settings-radio-card"><input type="radio" name="hpTemperature" value="fahrenheit"><span class="settings-radio-label">Fahrenheit (°F)</span></label>
+                </div>
+              </div>
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Weight</span>
+                </div>
+                <div class="settings-radio-group">
+                  <label class="settings-radio-card"><input type="radio" name="hpWeight" value="kg"><span class="settings-radio-label">Kilograms (kg)</span></label>
+                  <label class="settings-radio-card"><input type="radio" name="hpWeight" value="lb"><span class="settings-radio-label">Pounds (lb)</span></label>
+                </div>
+              </div>
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Height</span>
+                </div>
+                <div class="settings-radio-group">
+                  <label class="settings-radio-card"><input type="radio" name="hpHeight" value="cm"><span class="settings-radio-label">Centimeters (cm)</span></label>
+                  <label class="settings-radio-card"><input type="radio" name="hpHeight" value="ftin"><span class="settings-radio-label">Feet / Inches</span></label>
+                </div>
+              </div>
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Language</span>
+                </div>
+                <select class="settings-select" id="hp-language" style="width:180px;">
+                  <option value="english">English</option>
+                </select>
+              </div>
+              <div class="settings-row" style="border-bottom:none;">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Timezone</span>
+                </div>
+                <select class="settings-select" id="hp-timezone" style="width:220px;">
+                  <option value="auto">Automatically Detected</option>
+                  <option value="utc">UTC</option>
+                  <option value="america_new_york">America/New_York (EST)</option>
+                  <option value="america_chicago">America/Chicago (CST)</option>
+                  <option value="america_los_angeles">America/Los_Angeles (PST)</option>
+                  <option value="europe_london">Europe/London (GMT)</option>
+                  <option value="europe_paris">Europe/Paris (CET)</option>
+                  <option value="asia_kolkata">Asia/Kolkata (IST)</option>
+                  <option value="asia_dubai">Asia/Dubai (GST)</option>
+                  <option value="asia_tokyo">Asia/Tokyo (JST)</option>
+                  <option value="australia_sydney">Australia/Sydney (AEST)</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- ======================================================
+               SECTION 8: ACCESSIBILITY
+               ====================================================== -->
+          <section class="settings-section" id="section-accessibility" aria-labelledby="section-acc-title">
+            <div class="settings-section-header">
+              <div class="settings-section-icon cyan" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="4" r="2"></circle><path d="M12 6c-4 0-7 3.1-7 7 0 .9.2 1.8.5 2.6L12 12l6.5 3.6c.3-.8.5-1.7.5-2.6 0-3.9-3-7-7-7z"></path><path d="M8 22l4-10 4 10"></path></svg>
+              </div>
+              <div>
+                <h3 class="settings-section-title" id="section-acc-title">Accessibility</h3>
+                <p class="settings-section-desc">Make Medinexus more accessible based on your needs.</p>
+              </div>
+            </div>
+            <div class="settings-section-body">
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Larger Text</span>
+                  <span class="settings-row-label-desc">Increase the base font size across the application for better readability.</span>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="acc-toggle-largerText" aria-label="Larger text">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">High Contrast</span>
+                  <span class="settings-row-label-desc">Increase visual contrast for better visibility.</span>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="acc-toggle-highContrast" aria-label="High contrast">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Reduced Motion</span>
+                  <span class="settings-row-label-desc">Minimize animations and motion effects throughout the interface.</span>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="acc-toggle-reducedMotion" aria-label="Reduced motion">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Keyboard Navigation Support</span>
+                  <span class="settings-row-label-desc">Enhanced focus indicators and keyboard-friendly navigation.</span>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="acc-toggle-keyboardNav" aria-label="Keyboard navigation">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+              <div class="settings-row" style="border-bottom:none;">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Screen Reader Friendly Labels</span>
+                  <span class="settings-row-label-desc">Ensure all interactive elements have descriptive ARIA labels for screen readers.</span>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="acc-toggle-screenReader" aria-label="Screen reader labels">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- ======================================================
+               SECTION 9: DATA & STORAGE
+               ====================================================== -->
+          <section class="settings-section" id="section-data" aria-labelledby="section-data-title">
+            <div class="settings-section-header">
+              <div class="settings-section-icon blue" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+              </div>
+              <div>
+                <h3 class="settings-section-title" id="section-data-title">Data &amp; Storage</h3>
+                <p class="settings-section-desc">Manage your local application data, downloads, and storage preferences.</p>
+              </div>
+            </div>
+            <div class="settings-section-body">
+              <div class="settings-data-actions">
+                <div class="settings-data-card">
+                  <div class="settings-data-card-title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent-cyan); margin-right:6px; vertical-align:middle;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Download My Data
+                  </div>
+                  <p class="settings-data-card-desc">Export your settings and application preferences as a JSON file. Does not include API keys or sensitive credentials.</p>
+                  <button type="button" class="btn-settings btn-settings-primary" id="btn-download-data">Download JSON</button>
+                </div>
+
+                <div class="settings-data-card">
+                  <div class="settings-data-card-title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--status-warning); margin-right:6px; vertical-align:middle;"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    Clear Demo Data
+                  </div>
+                  <p class="settings-data-card-desc">Clear all demo application data including notifications and AI conversation history from localStorage.</p>
+                  <button type="button" class="btn-settings btn-settings-danger" id="btn-clear-demo-data">Clear Demo Data</button>
+                </div>
+
+                <div class="settings-data-card">
+                  <div class="settings-data-card-title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent-violet); margin-right:6px; vertical-align:middle;"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 .49-3.51"></path></svg>
+                    Reset All Preferences
+                  </div>
+                  <p class="settings-data-card-desc">Reset all Medinexus settings to factory defaults. Your saved preferences will be erased.</p>
+                  <button type="button" class="btn-settings btn-settings-secondary" id="btn-reset-preferences">Reset to Defaults</button>
+                </div>
+
+                <div class="settings-data-card">
+                  <div class="settings-data-card-title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent-primary); margin-right:6px; vertical-align:middle;"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path></svg>
+                    Clear AI Conversations
+                  </div>
+                  <p class="settings-data-card-desc">Remove all locally stored Medinexus AI conversation history from this device.</p>
+                  <button type="button" class="btn-settings btn-settings-ghost" id="btn-clear-ai-conversations">Clear AI History</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ======================================================
+               SECTION 10: CONNECTED SERVICES
+               ====================================================== -->
+          <section class="settings-section" id="section-services" aria-labelledby="section-services-title">
+            <div class="settings-section-header">
+              <div class="settings-section-icon violet" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+              </div>
+              <div>
+                <h3 class="settings-section-title" id="section-services-title">Connected Services</h3>
+                <p class="settings-section-desc">Manage your connected apps and integrations (demo simulation via localStorage).</p>
+              </div>
+            </div>
+            <div class="settings-section-body">
+              <div class="settings-services-grid">
+
+                <!-- Calendar -->
+                <div class="settings-service-card" id="service-card-calendar">
+                  <div class="settings-service-card-top">
+                    <div class="settings-service-icon" style="background:rgba(49,130,255,0.1); color:var(--accent-primary);">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    </div>
+                    <span class="settings-service-status not-connected" id="service-status-calendar">
+                      <span class="settings-service-status-dot"></span>Not Connected
+                    </span>
+                  </div>
+                  <p class="settings-service-name">Calendar Integration</p>
+                  <p class="settings-service-desc">Sync your Medinexus appointments with your device calendar application.</p>
+                  <button type="button" class="btn-settings btn-settings-primary" id="btn-connect-calendar">Connect</button>
+                  <button type="button" class="btn-settings btn-settings-danger" id="btn-disconnect-calendar" style="display:none;">Disconnect</button>
+                </div>
+
+                <!-- Health Device -->
+                <div class="settings-service-card" id="service-card-healthDevice">
+                  <div class="settings-service-card-top">
+                    <div class="settings-service-icon" style="background:rgba(34,211,166,0.1); color:var(--status-success);">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                    </div>
+                    <span class="settings-service-status not-connected" id="service-status-healthDevice">
+                      <span class="settings-service-status-dot"></span>Not Connected
+                    </span>
+                  </div>
+                  <p class="settings-service-name">Health Device / Wearable</p>
+                  <p class="settings-service-desc">Connect a fitness tracker or health monitoring device to sync health data.</p>
+                  <button type="button" class="btn-settings btn-settings-primary" id="btn-connect-healthDevice">Connect</button>
+                  <button type="button" class="btn-settings btn-settings-danger" id="btn-disconnect-healthDevice" style="display:none;">Disconnect</button>
+                </div>
+
+                <!-- Email Notifications Service -->
+                <div class="settings-service-card" id="service-card-emailNotif">
+                  <div class="settings-service-card-top">
+                    <div class="settings-service-icon" style="background:rgba(255,184,36,0.1); color:var(--status-warning);">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    </div>
+                    <span class="settings-service-status not-connected" id="service-status-emailNotif">
+                      <span class="settings-service-status-dot"></span>Not Connected
+                    </span>
+                  </div>
+                  <p class="settings-service-name">Email Notifications Service</p>
+                  <p class="settings-service-desc">Enable real-time health notifications to your registered email address.</p>
+                  <button type="button" class="btn-settings btn-settings-primary" id="btn-connect-emailNotif">Connect</button>
+                  <button type="button" class="btn-settings btn-settings-danger" id="btn-disconnect-emailNotif" style="display:none;">Disconnect</button>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          <!-- ======================================================
+               SECTION 11: HELP & SUPPORT
+               ====================================================== -->
+          <section class="settings-section" id="section-help" aria-labelledby="section-help-title">
+            <div class="settings-section-header">
+              <div class="settings-section-icon cyan" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+              </div>
+              <div>
+                <h3 class="settings-section-title" id="section-help-title">Help &amp; Support</h3>
+                <p class="settings-section-desc">Get assistance, report issues, or browse frequently asked questions.</p>
+              </div>
+            </div>
+            <div class="settings-section-body">
+              <div class="settings-help-grid">
+                <button type="button" class="settings-help-btn" id="btn-help-center">
+                  <div class="settings-help-btn-icon" style="background:rgba(49,130,255,0.1); color:var(--accent-primary);">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                  </div>
+                  <span class="settings-help-btn-title">Help Center</span>
+                  <span class="settings-help-btn-desc">Browse documentation and guides for Medinexus features.</span>
+                </button>
+                <button type="button" class="settings-help-btn" id="btn-contact-support">
+                  <div class="settings-help-btn-icon" style="background:rgba(0,217,255,0.1); color:var(--accent-cyan);">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                  </div>
+                  <span class="settings-help-btn-title">Contact Support</span>
+                  <span class="settings-help-btn-desc">Send a message to the Medinexus support team.</span>
+                </button>
+                <button type="button" class="settings-help-btn" id="btn-report-problem">
+                  <div class="settings-help-btn-icon" style="background:rgba(255,83,112,0.1); color:var(--status-danger);">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                  </div>
+                  <span class="settings-help-btn-title">Report a Problem</span>
+                  <span class="settings-help-btn-desc">Let us know about bugs or issues you've encountered.</span>
+                </button>
+                <button type="button" class="settings-help-btn" id="btn-faq-scroll" onclick="document.getElementById('faq-section').scrollIntoView({behavior:'smooth'});">
+                  <div class="settings-help-btn-icon" style="background:rgba(124,77,255,0.1); color:var(--accent-violet);">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                  </div>
+                  <span class="settings-help-btn-title">FAQ</span>
+                  <span class="settings-help-btn-desc">Browse commonly asked questions about Medinexus.</span>
+                </button>
+              </div>
+
+              <!-- FAQ Accordion -->
+              <div id="faq-section">
+                <p class="settings-label" style="margin-bottom:var(--space-4);">Frequently Asked Questions</p>
+                <div class="settings-faq-list">
+                  <div class="settings-faq-item">
+                    <button type="button" class="settings-faq-question">
+                      Is Medinexus a real medical application?
+                      <svg class="settings-faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="settings-faq-answer"><div class="settings-faq-answer-inner">Medinexus is a college demonstration project built to showcase a modern patient healthcare portal. It is not a real medical application. All data is demo/simulated and stored locally on your device. It should not be used for actual medical decision-making.</div></div>
+                  </div>
+                  <div class="settings-faq-item">
+                    <button type="button" class="settings-faq-question">
+                      Is my personal data shared with anyone?
+                      <svg class="settings-faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="settings-faq-answer"><div class="settings-faq-answer-inner">No. All information entered into Medinexus is stored only in your browser's localStorage. It is never transmitted to any external server (except for the Gemini API when you use the AI assistant — in which case only your message text is sent, never your personal health profile).</div></div>
+                  </div>
+                  <div class="settings-faq-item">
+                    <button type="button" class="settings-faq-question">
+                      How does the Medinexus AI work?
+                      <svg class="settings-faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="settings-faq-answer"><div class="settings-faq-answer-inner">Medinexus AI uses Google's Gemini API to provide general health information. Your messages are sent to the Gemini API via a secure backend Flask server. The API key is never exposed in the browser. AI responses are for informational purposes only and are not medical advice.</div></div>
+                  </div>
+                  <div class="settings-faq-item">
+                    <button type="button" class="settings-faq-question">
+                      Can I reset all my settings?
+                      <svg class="settings-faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="settings-faq-answer"><div class="settings-faq-answer-inner">Yes. Go to Data &amp; Storage → Reset All Preferences. This will restore all settings to their factory defaults and reload the application. Your account demo data can also be cleared using the Clear Demo Data option.</div></div>
+                  </div>
+                  <div class="settings-faq-item">
+                    <button type="button" class="settings-faq-question">
+                      Why does the password change not affect my actual login?
+                      <svg class="settings-faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="settings-faq-answer"><div class="settings-faq-answer-inner">Medinexus is a demo application with no real backend authentication. The Change Password feature simulates the interaction only. The demo login credentials (patient@medinexus.demo / patient123) are hardcoded for demonstration purposes and are not real account security.</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ======================================================
+               SECTION 12: ABOUT
+               ====================================================== -->
+          <section class="settings-section" id="section-about" aria-labelledby="section-about-title">
+            <div class="settings-section-header">
+              <div class="settings-section-icon blue" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+              </div>
+              <div>
+                <h3 class="settings-section-title" id="section-about-title">About Medinexus</h3>
+                <p class="settings-section-desc">Application information, version, and legal documents.</p>
+              </div>
+            </div>
+            <div class="settings-section-body">
+              <div class="settings-about-header">
+                <div class="settings-about-logo" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"></path><circle cx="12" cy="12" r="3" fill="rgba(3,9,20,0.6)" stroke="none"></circle></svg>
+                </div>
+                <div>
+                  <p class="settings-about-name">Medinexus</p>
+                  <p class="settings-about-tagline">Smart Doctor Connect — Patient Portal</p>
+                  <div class="settings-about-badges">
+                    <span class="settings-about-badge demo">College / Demo Project</span>
+                    <span class="settings-about-badge version">v4.9.0</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Build</span>
+                </div>
+                <span style="font-size:var(--text-sm); color:var(--text-muted); font-family:monospace;">2026.08.31 — Phase 4.9</span>
+              </div>
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Frontend Stack</span>
+                </div>
+                <span style="font-size:var(--text-sm); color:var(--text-muted);">HTML5 · Vanilla CSS · ES6 Modules</span>
+              </div>
+              <div class="settings-row">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">Backend</span>
+                </div>
+                <span style="font-size:var(--text-sm); color:var(--text-muted);">Python Flask + Gemini API</span>
+              </div>
+              <div class="settings-row" style="border-bottom:none;">
+                <div class="settings-row-label">
+                  <span class="settings-row-label-text">AI Provider</span>
+                </div>
+                <span style="font-size:var(--text-sm); color:var(--text-muted);">Google Gemini (API key secured server-side)</span>
+              </div>
+
+              <div class="settings-about-links">
+                <button type="button" class="btn-settings btn-settings-ghost" id="btn-terms">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                  Terms &amp; Conditions
+                </button>
+                <button type="button" class="btn-settings btn-settings-ghost" id="btn-privacy-policy">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                  Privacy Policy
+                </button>
+                <button type="button" class="btn-settings btn-settings-ghost" id="btn-open-source">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                  Open Source Licenses
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ======================================================
+               DANGER ZONE
+               ====================================================== -->
+          <section class="settings-section settings-danger-zone" id="section-danger" aria-labelledby="section-danger-title">
+            <div class="settings-section-header">
+              <div class="settings-section-icon red" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+              </div>
+              <div>
+                <h3 class="settings-section-title" id="section-danger-title" style="color:var(--status-danger);">Account Actions</h3>
+                <p class="settings-section-desc">Irreversible actions — please proceed with caution.</p>
+              </div>
+            </div>
+            <div class="settings-section-body">
+              <div class="settings-danger-actions">
+                <div class="settings-danger-item">
+                  <div>
+                    <p class="settings-danger-item-label">Sign Out</p>
+                    <p class="settings-danger-item-desc">Sign out of your current session on this device.</p>
+                  </div>
+                  <button type="button" class="btn-settings btn-settings-secondary" id="btn-danger-sign-out">Sign Out</button>
+                </div>
+                <div class="settings-danger-item">
+                  <div>
+                    <p class="settings-danger-item-label">Sign Out of All Devices</p>
+                    <p class="settings-danger-item-desc">Terminate all active sessions across all devices. You will be signed out of this session as well.</p>
+                  </div>
+                  <button type="button" class="btn-settings btn-settings-danger" id="btn-danger-sign-out-all">Sign Out All</button>
+                </div>
+                <div class="settings-danger-item">
+                  <div>
+                    <p class="settings-danger-item-label">Delete Demo Account</p>
+                    <p class="settings-danger-item-desc">Permanently clear all local demo data and reset the application. This action cannot be undone. As this is a demo application, no real account will be deleted on any server.</p>
+                  </div>
+                  <button type="button" class="btn-settings btn-settings-danger" id="btn-delete-account">Delete Demo Account</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div><!-- /.settings-content -->
+      </div><!-- /.settings-layout -->
+    </main>
+  </div><!-- /.patient-dashboard-layout -->
+
+  <!-- ============================================================ MODALS ============================================================ -->
+
+  <!-- Avatar Modal -->
+  <div class="settings-modal-overlay" id="modal-avatar" role="dialog" aria-modal="true" aria-labelledby="modal-avatar-title">
+    <div class="settings-modal">
+      <div class="settings-modal-header">
+        <h3 class="settings-modal-title" id="modal-avatar-title">Change Avatar</h3>
+        <button type="button" class="settings-modal-close" data-modal-close aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="settings-modal-body">
+        <p class="settings-modal-desc">Select an avatar color style for your profile.</p>
+        <div class="settings-2fa-code-grid" style="grid-template-columns: repeat(4,1fr);">
+          <button type="button" class="avatar-color-option settings-2fa-code-box" data-color="linear-gradient(135deg,#3182FF,#7C4DFF)" style="cursor:pointer; border:2px solid rgba(49,130,255,0.4);">
+            <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3182FF,#7C4DFF);margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;color:#fff;">AJ</div>
+            <div class="settings-2fa-code-label">Blue</div>
+          </button>
+          <button type="button" class="avatar-color-option settings-2fa-code-box" data-color="linear-gradient(135deg,#00D9FF,#3182FF)" style="cursor:pointer;">
+            <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#00D9FF,#3182FF);margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;color:#fff;">AJ</div>
+            <div class="settings-2fa-code-label">Cyan</div>
+          </button>
+          <button type="button" class="avatar-color-option settings-2fa-code-box" data-color="linear-gradient(135deg,#7C4DFF,#C45CFF)" style="cursor:pointer;">
+            <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#7C4DFF,#C45CFF);margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;color:#fff;">AJ</div>
+            <div class="settings-2fa-code-label">Violet</div>
+          </button>
+          <button type="button" class="avatar-color-option settings-2fa-code-box" data-color="linear-gradient(135deg,#22D3A6,#3182FF)" style="cursor:pointer;">
+            <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#22D3A6,#3182FF);margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;color:#fff;">AJ</div>
+            <div class="settings-2fa-code-label">Teal</div>
+          </button>
+        </div>
+      </div>
+      <div class="settings-modal-footer">
+        <button type="button" class="btn-settings btn-settings-ghost" data-modal-close>Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Change Password Modal -->
+  <div class="settings-modal-overlay" id="modal-change-password" role="dialog" aria-modal="true" aria-labelledby="modal-pwd-title">
+    <div class="settings-modal">
+      <div class="settings-modal-header">
+        <h3 class="settings-modal-title" id="modal-pwd-title">Change Password</h3>
+        <button type="button" class="settings-modal-close" data-modal-close aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="settings-modal-body">
+        <div class="settings-modal-info">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; color:var(--accent-cyan);"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <span><strong>Demo Mode:</strong> This simulates a password change. In a real application, this would update server-side credentials. No actual security is modified here.</span>
+        </div>
+        <div class="settings-form-group">
+          <label class="settings-label" for="current-password">Current Password</label>
+          <div class="settings-input-wrap">
+            <input class="settings-input" type="password" id="current-password" autocomplete="current-password" placeholder="Enter current password">
+            <button type="button" class="settings-input-toggle pwd-toggle-btn" data-target="current-password" aria-label="Show password">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="settings-form-group">
+          <label class="settings-label" for="new-password">New Password</label>
+          <div class="settings-input-wrap">
+            <input class="settings-input" type="password" id="new-password" autocomplete="new-password" placeholder="Minimum 8 characters">
+            <button type="button" class="settings-input-toggle pwd-toggle-btn" data-target="new-password" aria-label="Show password">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="password-strength-wrap">
+            <div class="password-strength-bar"><div class="password-strength-fill" id="pwd-strength-fill"></div></div>
+            <span class="password-strength-label" id="pwd-strength-label"></span>
+          </div>
+        </div>
+        <div class="settings-form-group">
+          <label class="settings-label" for="confirm-password">Confirm New Password</label>
+          <div class="settings-input-wrap">
+            <input class="settings-input" type="password" id="confirm-password" autocomplete="new-password" placeholder="Repeat new password">
+            <button type="button" class="settings-input-toggle pwd-toggle-btn" data-target="confirm-password" aria-label="Show password">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <p class="settings-field-error" id="pwd-error-msg" style="display:none; margin-top:-8px; color:var(--status-danger); font-size:var(--text-xs);"></p>
+      </div>
+      <div class="settings-modal-footer">
+        <button type="button" class="btn-settings btn-settings-ghost" data-modal-close>Cancel</button>
+        <button type="button" class="btn-settings btn-settings-primary" id="btn-update-password">Update Password</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2FA Setup Modal -->
+  <div class="settings-modal-overlay" id="modal-2fa-setup" role="dialog" aria-modal="true" aria-labelledby="modal-2fa-title">
+    <div class="settings-modal">
+      <div class="settings-modal-header">
+        <h3 class="settings-modal-title" id="modal-2fa-title">Enable Two-Factor Authentication</h3>
+        <button type="button" class="settings-modal-close" data-modal-close aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="settings-modal-body">
+        <p class="settings-modal-desc">Two-factor authentication adds an extra layer of security to your account. Use an authenticator app to scan the QR code (demo — simulated).</p>
+        <div class="settings-modal-info">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; color:var(--accent-cyan);"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <span><strong>Demo Mode:</strong> In a real application, a QR code and backup codes would be generated server-side. This simulates the confirmation step only.</span>
+        </div>
+        <div style="text-align:center; padding:var(--space-4) 0;">
+          <div style="width:140px;height:140px;margin:0 auto;background:rgba(49,130,255,0.1);border:2px dashed rgba(49,130,255,0.3);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:var(--text-xs);">[ QR Code Demo ]</div>
+          <p style="font-size:var(--text-xs); color:var(--text-muted); margin-top:var(--space-3);">Demo backup codes:</p>
+          <div class="settings-2fa-code-grid" style="margin-top:var(--space-3);">
+            <div class="settings-2fa-code-box"><div class="settings-2fa-code">MX-4821</div></div>
+            <div class="settings-2fa-code-box"><div class="settings-2fa-code">NX-9037</div></div>
+            <div class="settings-2fa-code-box"><div class="settings-2fa-code">RZ-2914</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="settings-modal-footer">
+        <button type="button" class="btn-settings btn-settings-ghost" data-modal-close>Cancel</button>
+        <button type="button" class="btn-settings btn-settings-primary" id="btn-confirm-2fa">Enable 2FA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Activity Modal -->
+  <div class="settings-modal-overlay" id="modal-login-activity" role="dialog" aria-modal="true" aria-labelledby="modal-activity-title">
+    <div class="settings-modal modal-wide">
+      <div class="settings-modal-header">
+        <h3 class="settings-modal-title" id="modal-activity-title">Login Activity</h3>
+        <button type="button" class="settings-modal-close" data-modal-close aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="settings-modal-body">
+        <div class="settings-modal-info" style="margin-bottom:var(--space-4);">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;color:var(--accent-cyan);"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <span>Showing demo login activity. In a real application, this would reflect actual server-side session logs.</span>
+        </div>
+        <div class="settings-activity-list">
+          <div class="settings-activity-item">
+            <div class="settings-activity-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect></svg></div>
+            <div>
+              <p class="settings-activity-device">Chrome Browser · Windows 11</p>
+              <p class="settings-activity-meta">Mumbai, India · Aug 31, 2026 · 10:42 PM</p>
+            </div>
+            <span class="settings-activity-badge">Current</span>
+          </div>
+          <div class="settings-activity-item">
+            <div class="settings-activity-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg></div>
+            <div>
+              <p class="settings-activity-device">Safari · iPhone 15</p>
+              <p class="settings-activity-meta">Mumbai, India · Aug 30, 2026 · 3:15 PM</p>
+            </div>
+          </div>
+          <div class="settings-activity-item">
+            <div class="settings-activity-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect></svg></div>
+            <div>
+              <p class="settings-activity-device">Firefox Browser · macOS</p>
+              <p class="settings-activity-meta">Pune, India · Aug 28, 2026 · 9:00 AM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="settings-modal-footer">
+        <button type="button" class="btn-settings btn-settings-ghost" data-modal-close>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Active Sessions Modal -->
+  <div class="settings-modal-overlay" id="modal-active-sessions" role="dialog" aria-modal="true" aria-labelledby="modal-sessions-title">
+    <div class="settings-modal modal-wide">
+      <div class="settings-modal-header">
+        <h3 class="settings-modal-title" id="modal-sessions-title">Active Sessions</h3>
+        <button type="button" class="settings-modal-close" data-modal-close aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="settings-modal-body">
+        <div class="settings-modal-info" style="margin-bottom:var(--space-4);">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;color:var(--accent-cyan);"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <span>These are simulated active sessions for demo purposes.</span>
+        </div>
+        <div class="settings-activity-list">
+          <div class="settings-activity-item">
+            <div class="settings-activity-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect></svg></div>
+            <div>
+              <p class="settings-activity-device">Chrome · Windows 11 · Patient Dashboard</p>
+              <p class="settings-activity-meta">Active now · Mumbai, India</p>
+            </div>
+            <span class="settings-activity-badge">This Device</span>
+          </div>
+        </div>
+      </div>
+      <div class="settings-modal-footer">
+        <button type="button" class="btn-settings btn-settings-ghost" data-modal-close>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clear AI History Modal -->
+  <div class="settings-modal-overlay" id="modal-clear-ai-history" role="dialog" aria-modal="true" aria-labelledby="modal-clear-ai-title">
+    <div class="settings-modal">
+      <div class="settings-modal-header">
+        <h3 class="settings-modal-title" id="modal-clear-ai-title">Clear AI Conversation History</h3>
+        <button type="button" class="settings-modal-close" data-modal-close aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="settings-modal-body">
+        <div class="settings-modal-warning">
+          <svg class="settings-modal-warning-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          <span>This will permanently delete all locally stored Medinexus AI conversations. This action cannot be undone.</span>
+        </div>
+      </div>
+      <div class="settings-modal-footer">
+        <button type="button" class="btn-settings btn-settings-ghost" data-modal-close>Cancel</button>
+        <button type="button" class="btn-settings btn-settings-danger" id="btn-confirm-clear-ai-history">Clear History</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clear Demo Data Modal -->
+  <div class="settings-modal-overlay" id="modal-clear-demo-data" role="dialog" aria-modal="true" aria-labelledby="modal-clear-data-title">
+    <div class="settings-modal">
+      <div class="settings-modal-header">
+        <h3 class="settings-modal-title" id="modal-clear-data-title">Clear Demo Data</h3>
+        <button type="button" class="settings-modal-close" data-modal-close aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="settings-modal-body">
+        <div class="settings-modal-warning">
+          <svg class="settings-modal-warning-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          <span>Are you sure you want to clear all demo data? This will remove notifications, AI conversation history, and application settings from your browser storage. The page will reload.</span>
+        </div>
+      </div>
+      <div class="settings-modal-footer">
+        <button type="button" class="btn-settings btn-settings-ghost" data-modal-close>Cancel</button>
+        <button type="button" class="btn-settings btn-settings-danger" id="btn-confirm-clear-demo-data">Clear Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Preferences Modal -->
+  <div class="settings-modal-overlay" id="modal-reset-preferences" role="dialog" aria-modal="true" aria-labelledby="modal-reset-title">
+    <div class="settings-modal">
+      <div class="settings-modal-header">
+        <h3 class="settings-modal-title" id="modal-reset-title">Reset All Preferences</h3>
+        <button type="button" class="settings-modal-close" data-modal-close aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="settings-modal-body">
+        <div class="settings-modal-warning">
+          <svg class="settings-modal-warning-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          <span>This will restore all settings to factory defaults — theme, notifications, appearance, AI preferences, privacy settings, health preferences, and accessibility options. The page will reload.</span>
+        </div>
+      </div>
+      <div class="settings-modal-footer">
+        <button type="button" class="btn-settings btn-settings-ghost" data-modal-close>Cancel</button>
+        <button type="button" class="btn-settings btn-settings-primary" id="btn-confirm-reset-preferences">Reset to Defaults</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Connect Service Modal -->
+  <div class="settings-modal-overlay" id="modal-connect-service" role="dialog" aria-modal="true" aria-labelledby="modal-connect-title">
+    <div class="settings-modal">
+      <div class="settings-modal-header">
+        <h3 class="settings-modal-title" id="modal-connect-title">Connect Service</h3>
+        <button type="button" class="settings-modal-close" data-modal-close aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="settings-modal-body">
+        <div class="settings-modal-info">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;color:var(--accent-cyan);"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <span><strong>Demo Mode:</strong> This simulates connecting to <span class="modal-service-name">the selected service</span>. No real external connection is made. State is saved in localStorage.</span>
+        </div>
+      </div>
+      <div class="settings-modal-footer">
+        <button type="button" class="btn-settings btn-settings-ghost" data-modal-close>Cancel</button>
+        <button type="button" class="btn-settings btn-settings-primary" id="btn-confirm-connect">Connect</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Support Modal -->
+  <div class="settings-modal-overlay" id="modal-contact-support" role="dialog" aria-modal="true" aria-labelledby="modal-support-title">
+    <div class="settings-modal modal-wide">
+      <div class="settings-modal-header">
+        <h3 class="settings-modal-title" id="modal-support-title">Contact Support</h3>
+        <button type="button" class="settings-modal-close" data-modal-close aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="settings-modal-body">
+        <div class="settings-support-form">
+          <div class="settings-form-group">
+            <label class="settings-label" for="support-name">Your Name *</label>
+            <input class="settings-input" type="text" id="support-name" placeholder="Full name">
+          </div>
+          <div class="settings-form-group">
+            <label class="settings-label" for="support-email">Email Address *</label>
+            <input class="settings-input" type="email" id="support-email" placeholder="your@email.com">
+          </div>
+          <div class="settings-form-group">
+            <label class="settings-label" for="support-category">Problem Category *</label>
+            <select class="settings-select" id="support-category">
+              <option value="">Select a category</option>
+              <option value="account">Account &amp; Profile</option>
+              <option value="appointments">Appointments</option>
+              <option value="prescriptions">Prescriptions &amp; Lab Reports</option>
+              <option value="telemedicine">Telemedicine</option>
+              <option value="ai">Medinexus AI</option>
+              <option value="bug">Bug Report</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="settings-form-group">
+            <label class="settings-label" for="support-message">Message *</label>
+            <textarea class="settings-textarea" id="support-message" placeholder="Describe your issue or question in detail..."></textarea>
+          </div>
+          <p style="font-size:var(--text-xs); color:var(--status-danger); display:none;" id="support-form-error"></p>
+        </div>
+      </div>
+      <div class="settings-modal-footer">
+        <button type="button" class="btn-settings btn-settings-ghost" data-modal-close>Cancel</button>
+        <button type="button" class="btn-settings btn-settings-primary" id="btn-submit-support">Submit Request</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terms & Conditions Modal -->
+  <div class="settings-modal-overlay" id="modal-terms" role="dialog" aria-modal="true" aria-labelledby="modal-terms-title">
+    <div class="settings-modal modal-wide">
+      <div class="settings-modal-header">
+        <h3 class="settings-modal-title" id="modal-terms-title">Terms &amp; Conditions</h3>
+        <button type="button" class="settings-modal-close" data-modal-close aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="settings-modal-body">
+        <p class="settings-modal-desc"><strong>Medinexus Terms &amp; Conditions</strong></p>
+        <p class="settings-modal-desc" style="margin-top:var(--space-3);">Medinexus is a <strong>college demonstration project</strong> and is not a real healthcare application. By using Medinexus:</p>
+        <ul style="padding-left:var(--space-5); color:var(--text-secondary); font-size:var(--text-sm); line-height:1.8; margin-top:var(--space-3);">
+          <li>You acknowledge this is a demo application for educational purposes only.</li>
+          <li>All data entered is stored locally on your device and not transmitted to any third-party health service.</li>
+          <li>AI-generated health information is NOT a substitute for professional medical advice.</li>
+          <li>No real medical records, prescriptions, or clinical data are created or stored.</li>
+          <li>The Gemini API is used solely for demo AI functionality.</li>
+          <li>You use this application entirely at your own discretion and risk.</li>
+        </ul>
+      </div>
+      <div class="settings-modal-footer">
+        <button type="button" class="btn-settings btn-settings-primary" data-modal-close>I Understand</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy Policy Modal -->
+  <div class="settings-modal-overlay" id="modal-privacy-policy" role="dialog" aria-modal="true" aria-labelledby="modal-privacy-title">
+    <div class="settings-modal modal-wide">
+      <div class="settings-modal-header">
+        <h3 class="settings-modal-title" id="modal-privacy-title">Privacy Policy</h3>
+        <button type="button" class="settings-modal-close" data-modal-close aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="settings-modal-body">
+        <p class="settings-modal-desc"><strong>Data Collection &amp; Privacy</strong></p>
+        <p class="settings-modal-desc" style="margin-top:var(--space-3);">Medinexus respects your privacy. Here is what you need to know:</p>
+        <ul style="padding-left:var(--space-5); color:var(--text-secondary); font-size:var(--text-sm); line-height:1.8; margin-top:var(--space-3);">
+          <li><strong>Local Storage Only:</strong> All application data (settings, notifications, preferences) is stored exclusively in your browser's localStorage.</li>
+          <li><strong>No Personal Data Transmission:</strong> No personal health data is ever sent to any external server.</li>
+          <li><strong>Gemini API:</strong> When using the AI assistant, your message text is transmitted to the Google Gemini API via the secure Flask backend. No personal profile data is included.</li>
+          <li><strong>API Key Security:</strong> The Gemini API key is stored server-side in a .env file and is never exposed to the browser frontend.</li>
+          <li><strong>No Cookies:</strong> Medinexus does not set tracking cookies.</li>
+          <li><strong>Demo Nature:</strong> This is a college project. No real medical data is processed.</li>
+        </ul>
+      </div>
+      <div class="settings-modal-footer">
+        <button type="button" class="btn-settings btn-settings-primary" data-modal-close>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Open Source Licenses Modal -->
+  <div class="settings-modal-overlay" id="modal-open-source" role="dialog" aria-modal="true" aria-labelledby="modal-oss-title">
+    <div class="settings-modal modal-wide">
+      <div class="settings-modal-header">
+        <h3 class="settings-modal-title" id="modal-oss-title">Open Source Licenses</h3>
+        <button type="button" class="settings-modal-close" data-modal-close aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="settings-modal-body">
+        <p class="settings-modal-desc">Medinexus uses the following open resources:</p>
+        <div style="margin-top:var(--space-4); display:flex; flex-direction:column; gap:var(--space-3);">
+          <div style="padding:var(--space-4); background:var(--bg-secondary); border-radius:var(--radius-sm); border:1px solid var(--surface-glass-border);">
+            <p style="font-size:var(--text-sm); font-weight:600; color:var(--text-primary); margin-bottom:4px;">Inter &amp; Space Grotesk Fonts</p>
+            <p style="font-size:var(--text-xs); color:var(--text-muted);">Google Fonts · SIL Open Font License 1.1</p>
+          </div>
+          <div style="padding:var(--space-4); background:var(--bg-secondary); border-radius:var(--radius-sm); border:1px solid var(--surface-glass-border);">
+            <p style="font-size:var(--text-sm); font-weight:600; color:var(--text-primary); margin-bottom:4px;">Flask</p>
+            <p style="font-size:var(--text-xs); color:var(--text-muted);">Pallets Projects · BSD License</p>
+          </div>
+          <div style="padding:var(--space-4); background:var(--bg-secondary); border-radius:var(--radius-sm); border:1px solid var(--surface-glass-border);">
+            <p style="font-size:var(--text-sm); font-weight:600; color:var(--text-primary); margin-bottom:4px;">Google Gemini API</p>
+            <p style="font-size:var(--text-xs); color:var(--text-muted);">Google LLC · Gemini API Terms of Service</p>
+          </div>
+        </div>
+      </div>
+      <div class="settings-modal-footer">
+        <button type="button" class="btn-settings btn-settings-ghost" data-modal-close>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Account Confirmation Modal -->
+  <div class="settings-modal-overlay" id="modal-delete-account" role="dialog" aria-modal="true" aria-labelledby="modal-delete-title">
+    <div class="settings-modal">
+      <div class="settings-modal-header">
+        <h3 class="settings-modal-title" id="modal-delete-title" style="color:var(--status-danger);">Delete Demo Account</h3>
+        <button type="button" class="settings-modal-close" data-modal-close aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="settings-modal-body">
+        <div class="settings-modal-warning">
+          <svg class="settings-modal-warning-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          <span><strong>This is a demo application.</strong> Clicking "Delete" will clear ALL localStorage data including your settings, notifications, and any saved preferences. You will be redirected to the login page. No real account or medical data exists on any server.</span>
+        </div>
+      </div>
+      <div class="settings-modal-footer">
+        <button type="button" class="btn-settings btn-settings-ghost" data-modal-close>Cancel</button>
+        <button type="button" class="btn-settings btn-settings-danger" id="btn-confirm-delete-account">Delete Demo Data &amp; Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Module -->
+  <script type="module" src="js/patient/settings.js"></script>
+
+</body>
+</html>

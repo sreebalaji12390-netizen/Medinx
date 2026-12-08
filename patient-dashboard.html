@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Medinexus Patient Portal — Intelligent healthcare command center for appointments, telemetry, prescriptions, and AI triage.">
+  <meta name="theme-color" content="#030712">
+  <title>Patient Dashboard | Medinexus — Smart Doctor Connect</title>
+
+  <!-- Instant Flash-Free Theme Initialization -->
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('medinexus-theme') || 'dark';
+        if (t === 'system') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts Preconnect & Stylesheets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Core Design System & Patient Dashboard Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/pages/patient.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       1. SIDEBAR NAVIGATION (DESKTOP & OFF-CANVAS MOBILE DRAWER)
+       ============================================================ -->
+  <aside class="app-sidebar" id="app-sidebar" aria-label="Patient Portal Navigation">
+    
+    <!-- Mobile Drawer Close Button -->
+    <button type="button" class="sidebar-close-btn" id="btn-sidebar-close" aria-label="Close navigation drawer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <!-- Sidebar Top: Brand Logo -->
+    <div class="sidebar-top">
+      <a href="patient-dashboard.html" class="sidebar-brand" aria-label="Medinexus Dashboard Home">
+        <div class="sidebar-logo-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18M3 12h18"></path>
+            <circle cx="12" cy="12" r="3" fill="#030712" stroke="none"></circle>
+          </svg>
+        </div>
+        <div class="sidebar-brand-text">
+          <span class="sidebar-brand-title">MEDINEXUS</span>
+          <span class="sidebar-brand-subtitle">Smart Doctor Connect</span>
+        </div>
+      </a>
+
+      <!-- Navigation Menu List -->
+      <nav class="sidebar-nav-section" aria-label="Main Menu">
+        <span class="sidebar-nav-label">Clinical Core</span>
+        
+        <a href="patient-dashboard.html" class="sidebar-nav-item active" aria-current="page">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span>Dashboard</span>
+          </div>
+        </a>
+
+        <a href="ai-assistant.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path><line x1="8" y1="16" x2="8.01" y2="16"></line><line x1="16" y1="16" x2="16.01" y2="16"></line></svg>
+            <span>Medinexus AI</span>
+          </div>
+        </a>
+
+        <a href="doctors.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <span>Find a Doctor</span>
+          </div>
+        </a>
+
+        <a href="appointments.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <span>Appointments</span>
+          </div>
+        </a>
+
+        <a href="health-timeline.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+            <span>Health Records</span>
+          </div>
+        </a>
+
+        <span class="sidebar-nav-label" style="margin-top: 12px;">Care Services</span>
+
+        <a href="prescriptions.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 20.5L3.5 13.5C1.5 11.5 1.5 8.5 3.5 6.5C5.5 4.5 8.5 4.5 10.5 6.5L17.5 13.5C19.5 15.5 19.5 18.5 17.5 20.5C15.5 22.5 12.5 22.5 10.5 20.5Z"></path><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"></line></svg>
+            <span>Prescriptions</span>
+          </div>
+        </a>
+
+        <a href="lab-reports.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.31M14 2v7.31M8.5 2h7M14 9.3a6.5 6.5 0 1 1-4 0"></path></svg>
+            <span>Lab Reports</span>
+          </div>
+        </a>
+
+        <a href="telemedicine.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+            <span>Telemedicine</span>
+          </div>
+        </a>
+
+        <a href="notifications.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span>Notifications</span>
+          </div>
+          <span class="sidebar-nav-badge">1</span>
+        </a>
+
+        <a href="patient-profile.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span>Profile</span>
+          </div>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Sidebar Bottom: Settings & Logout -->
+    <div class="sidebar-footer">
+      <a href="settings.html" class="sidebar-nav-item">
+        <div class="sidebar-nav-item-content">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>Settings</span>
+        </div>
+      </a>
+
+      <button type="button" class="sidebar-nav-item sidebar-btn-logout btn-logout-trigger">
+        <div class="sidebar-nav-item-content">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <span>Logout</span>
+        </div>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile Drawer Backdrop Overlay -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       2. MASTER DASHBOARD VIEWPORT LAYOUT
+       ============================================================ -->
+  <div class="patient-dashboard-layout">
+    
+    <!-- TOP DASHBOARD HEADER -->
+    <header class="dashboard-header">
+      <div class="header-left">
+        <!-- Hamburger Button (Mobile / Tablet) -->
+        <button type="button" class="hamburger-mobile-btn" id="btn-hamburger-menu" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="header-greeting-group">
+          <h1 class="header-greeting-title" id="header-greeting-name">Good morning, Alex 👋</h1>
+          <p class="header-greeting-sub">Here's your health overview for today.</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <!-- Search Input with Keyboard Shortcut -->
+        <div class="header-search-box">
+          <svg class="header-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" class="header-search-input" placeholder="Search doctors, records..." aria-label="Search dashboard">
+          <span class="header-search-shortcut" aria-hidden="true">⌘K</span>
+        </div>
+
+        <!-- Notification Button & Dropdown -->
+        <div class="header-notif-wrapper">
+          <button type="button" class="header-notif-btn" id="btn-header-notif" aria-label="View notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span class="notif-pulse-dot" aria-hidden="true"></span>
+          </button>
+
+          <!-- Notification Popover Menu -->
+          <div class="header-notif-dropdown" id="header-notif-dropdown" role="menu">
+            <div class="notif-dropdown-header">
+              <h4>Notifications (1 New)</h4>
+              <a href="notifications.html" style="font-size: 11px; color: var(--accent-cyan);">View All</a>
+            </div>
+            <a href="telemedicine.html?id=apt_001" class="notif-dropdown-item">
+              <strong>Consultation Starting Soon</strong>
+              <span>Your video call with Dr. Sarah Wilson starts in 1 hour (10:30 AM).</span>
+              <span style="color: var(--accent-cyan); font-size: 10px; margin-top: 2px;">Tap to prepare →</span>
+            </a>
+            <a href="health-timeline.html" class="notif-dropdown-item">
+              <strong>Lab Report Available</strong>
+              <span>Complete Blood Count (CBC) analysis uploaded.</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Patient Profile Badge -->
+        <a href="patient-profile.html" class="header-user-badge" aria-label="Patient Profile Settings">
+          <div class="header-avatar-circle" aria-hidden="true">
+            <span>AJ</span>
+            <span class="header-avatar-online" title="Telemetry Live"></span>
+          </div>
+          <div class="header-user-info">
+            <span class="header-user-name" id="header-badge-name">Alex Johnson</span>
+            <span class="header-user-id" id="header-badge-id">MN-10284</span>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         3. MAIN DASHBOARD CONTENT AREA
+         ============================================================ -->
+    <main class="dashboard-main-content" id="main-content">
+      
+      <!-- SECTION 1: WELCOME / HEALTH HERO BANNER -->
+      <section class="health-hero-banner" aria-labelledby="hero-banner-heading">
+        <div class="hero-banner-content">
+          <div class="hero-banner-eyebrow">
+            <span class="status-dot status-dot-cyan status-dot-pulse"></span>
+            AI-Powered Healthcare Command Center
+          </div>
+
+          <h2 class="hero-banner-title" id="hero-banner-heading">
+            Your Health, <span class="text-gradient-tricolor">Connected.</span>
+          </h2>
+
+          <p class="hero-banner-sub">
+            Everything you need for your healthcare journey, in one place. Real-time telemetry, AI triage, and certified clinical specialists.
+          </p>
+
+          <div class="hero-banner-actions">
+            <a href="ai-assistant.html" class="btn btn-primary btn-sm">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path></svg>
+              <span>Explore Medinexus AI</span>
+            </a>
+            <a href="doctors.html" class="btn btn-secondary btn-sm">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <span>Find Certified Doctors</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Integrated Mini AI Orb Visual -->
+        <div class="hero-banner-visual" aria-hidden="true">
+          <div class="hero-banner-ring anim-ring-rotate"></div>
+          <div class="hero-banner-orb anim-orb-glow">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: #FFFFFF;">
+              <path d="M12 3v18M3 12h18"></path>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: QUICK ACTIONS GRID (4 CARDS) -->
+      <section class="quick-actions-section" aria-labelledby="quick-actions-heading">
+        <div class="section-header-row">
+          <h2 class="section-header-title" id="quick-actions-heading">Quick Actions</h2>
+        </div>
+
+        <div class="quick-actions-grid">
+          
+          <!-- Quick Action 1: Medinexus AI -->
+          <a href="ai-assistant.html" class="quick-action-card">
+            <div class="quick-action-icon-box quick-action-icon-cyan">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path></svg>
+            </div>
+            <div>
+              <h3>Talk to Medinexus AI</h3>
+              <p>Instant symptom triage & intelligent care guidance.</p>
+            </div>
+          </a>
+
+          <!-- Quick Action 2: Find a Doctor -->
+          <a href="doctors.html" class="quick-action-card">
+            <div class="quick-action-icon-box quick-action-icon-blue">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </div>
+            <div>
+              <h3>Find a Doctor</h3>
+              <p>Browse 250+ certified hospital specialists.</p>
+            </div>
+          </a>
+
+          <!-- Quick Action 3: Book Appointment -->
+          <a href="appointments.html" class="quick-action-card">
+            <div class="quick-action-icon-box quick-action-icon-purple">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            </div>
+            <div>
+              <h3>Book Appointment</h3>
+              <p>Schedule video or in-person consultations.</p>
+            </div>
+          </a>
+
+          <!-- Quick Action 4: View Health Records -->
+          <a href="health-timeline.html" class="quick-action-card">
+            <div class="quick-action-icon-box quick-action-icon-emerald">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+            </div>
+            <div>
+              <h3>View Health Records</h3>
+              <p>Access timeline, lab results & prescriptions.</p>
+            </div>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- SECTION 3: HEALTH SNAPSHOT CLINICAL TELEMETRY -->
+      <section class="health-snapshot-section" aria-labelledby="snapshot-heading">
+        <div class="section-header-row">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <h2 class="section-header-title" id="snapshot-heading">Health Snapshot</h2>
+            <span class="status-dot status-dot-cyan status-dot-pulse" title="Telemetry Live"></span>
+          </div>
+          <span style="font-size: 0.72rem; color: var(--text-muted);">Sample clinical telemetry</span>
+        </div>
+
+        <div class="snapshot-grid">
+          
+          <!-- Metric 1: Heart Rate -->
+          <div class="snapshot-card">
+            <div class="snapshot-card-top">
+              <span class="snapshot-label">Heart Rate</span>
+              <div class="snapshot-icon-badge" style="background: rgba(255, 83, 112, 0.15); color: #FF5370;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+              </div>
+            </div>
+            <div class="snapshot-main-value">
+              <span class="snapshot-number">72</span>
+              <span class="snapshot-unit">bpm</span>
+            </div>
+            <div class="snapshot-status-pill">
+              <span class="status-dot status-dot-success"></span>
+              <span>Normal (Resting)</span>
+            </div>
+            <svg width="100%" height="16" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true" style="margin-top: 4px;">
+              <path d="M 0 8 L 28 8 L 34 2 L 40 14 L 46 4 L 52 12 L 58 8 L 100 8" fill="none" stroke="#FF5370" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <!-- Metric 2: Blood Pressure -->
+          <div class="snapshot-card">
+            <div class="snapshot-card-top">
+              <span class="snapshot-label">Blood Pressure</span>
+              <div class="snapshot-icon-badge" style="background: rgba(0, 217, 255, 0.15); color: var(--accent-cyan);">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+              </div>
+            </div>
+            <div class="snapshot-main-value">
+              <span class="snapshot-number" style="font-size: 1.45rem;">120/80</span>
+              <span class="snapshot-unit">mmHg</span>
+            </div>
+            <div class="snapshot-status-pill">
+              <span class="status-dot status-dot-success"></span>
+              <span>Optimal Pressure</span>
+            </div>
+            <span style="font-size: 0.68rem; color: var(--text-muted); margin-top: 4px;">Systolic 120 • Diastolic 80</span>
+          </div>
+
+          <!-- Metric 3: SpO2 -->
+          <div class="snapshot-card">
+            <div class="snapshot-card-top">
+              <span class="snapshot-label">SpO₂ Oxygen</span>
+              <div class="snapshot-icon-badge" style="background: rgba(49, 130, 255, 0.15); color: var(--accent-primary);">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+              </div>
+            </div>
+            <div class="snapshot-main-value">
+              <span class="snapshot-number">98</span>
+              <span class="snapshot-unit">%</span>
+            </div>
+            <div class="snapshot-status-pill">
+              <span class="status-dot status-dot-success"></span>
+              <span>Optimal Saturation</span>
+            </div>
+            <span style="font-size: 0.68rem; color: var(--text-muted); margin-top: 4px;">95–100% Target Range</span>
+          </div>
+
+          <!-- Metric 4: Body Temperature -->
+          <div class="snapshot-card">
+            <div class="snapshot-card-top">
+              <span class="snapshot-label">Temperature</span>
+              <div class="snapshot-icon-badge" style="background: rgba(255, 184, 36, 0.15); color: var(--status-warning);">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path></svg>
+              </div>
+            </div>
+            <div class="snapshot-main-value">
+              <span class="snapshot-number">98.6</span>
+              <span class="snapshot-unit">°F</span>
+            </div>
+            <div class="snapshot-status-pill">
+              <span class="status-dot status-dot-success"></span>
+              <span>Normal Oral</span>
+            </div>
+            <span style="font-size: 0.68rem; color: var(--text-muted); margin-top: 4px;">Calibrated Sensor Check</span>
+          </div>
+
+          <!-- Metric 5: Health Score Progress Ring Card -->
+          <div class="snapshot-card snapshot-score-card">
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <span class="snapshot-label">Health Score</span>
+              <div class="snapshot-main-value">
+                <span class="snapshot-number">92</span>
+                <span class="snapshot-unit">/100</span>
+              </div>
+              <span style="font-size: 0.72rem; font-weight: 700; color: var(--status-success);">Excellent Tier</span>
+              <span style="font-size: 0.65rem; color: var(--text-muted);">Top 5% Wellness</span>
+            </div>
+
+            <div class="score-circle-wrapper" aria-label="Health Score 92 out of 100">
+              <svg class="score-circle-svg" width="60" height="60" viewBox="0 0 60 60">
+                <defs>
+                  <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#00D9FF"/>
+                    <stop offset="100%" stop-color="#22D3A6"/>
+                  </linearGradient>
+                </defs>
+                <circle class="score-circle-bg" cx="30" cy="30" r="26"></circle>
+                <circle class="score-circle-fill" id="health-score-ring" cx="30" cy="30" r="26"></circle>
+              </svg>
+              <div class="score-circle-text">92%</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION 4: PRIMARY TWO-COLUMN DASHBOARD GRID -->
+      <div class="dashboard-columns-grid">
+        
+        <!-- LEFT COLUMN (1.25fr): APPOINTMENT, TIMELINE & JOURNEY -->
+        <div class="dashboard-col-left">
+          
+          <!-- 1. Upcoming Appointment Showcase Card -->
+          <section class="appointment-showcase-card" aria-labelledby="upcoming-appt-heading">
+            <div class="appt-card-header">
+              <div class="appt-doctor-group">
+                <div class="appt-doc-avatar" aria-hidden="true">SW</div>
+                <div class="appt-doc-info">
+                  <h3 id="upcoming-appt-heading">Dr. Sarah Wilson</h3>
+                  <p>Cardiologist • Senior Consultant</p>
+                  <div class="appt-rating-pill">4.9 ★★★★★ (184 reviews)</div>
+                </div>
+              </div>
+
+              <span class="badge badge-success">
+                <span class="status-dot status-dot-success"></span>
+                Confirmed
+              </span>
+            </div>
+
+            <div class="appt-meta-chips">
+              <div class="appt-chip appt-chip-today">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <span>Today at 10:30 AM (30 mins)</span>
+              </div>
+
+              <div class="appt-chip">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                <span>Video Consultation</span>
+              </div>
+
+              <div class="appt-chip">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <span>Medinexus Heart Pavilion</span>
+              </div>
+            </div>
+
+            <div class="appt-instructions-note">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent-cyan); flex-shrink: 0;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+              <span>Please have your latest blood pressure log and resting telemetry ready before connecting.</span>
+            </div>
+
+            <div class="appt-actions-row">
+              <a href="telemedicine.html?id=apt_001" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                <span>Join Consultation</span>
+              </a>
+              <a href="appointment-details.html?id=apt_001" class="btn btn-secondary">
+                <span>View Appointment Details</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- 2. Recent Health Activity Timeline -->
+          <section class="activity-feed-card" aria-labelledby="recent-activity-heading">
+            <div class="section-header-row">
+              <h3 class="section-header-title" id="recent-activity-heading">Recent Health Activity</h3>
+              <a href="health-timeline.html" style="font-size: 0.78rem; color: var(--accent-cyan);">View Full Timeline →</a>
+            </div>
+
+            <div class="activity-timeline">
+              
+              <!-- Item 1: Annual Checkup -->
+              <div class="timeline-item">
+                <div class="timeline-dot-icon">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+                </div>
+                <div class="timeline-item-header">
+                  <h4 class="timeline-item-title">Annual health checkup</h4>
+                  <span class="timeline-item-time">2 days ago</span>
+                </div>
+                <p class="timeline-item-desc">Comprehensive physical and ECG testing concluded with optimal cardiovascular markers. Conducted by Dr. Sarah Wilson.</p>
+              </div>
+
+              <!-- Item 2: Prescription Updated -->
+              <div class="timeline-item">
+                <div class="timeline-dot-icon" style="border-color: var(--accent-primary); color: var(--accent-primary);">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.5 20.5L3.5 13.5C1.5 11.5 1.5 8.5 3.5 6.5C5.5 4.5 8.5 4.5 10.5 6.5L17.5 13.5C19.5 15.5 19.5 18.5 17.5 20.5C15.5 22.5 12.5 22.5 10.5 20.5Z"></path></svg>
+                </div>
+                <div class="timeline-item-header">
+                  <h4 class="timeline-item-title">Prescription updated</h4>
+                  <span class="timeline-item-time">5 days ago</span>
+                </div>
+                <p class="timeline-item-desc">Updated Cetirizine 10mg & Amlodipine 5mg dosage schedules by Dr. Michael Chen.</p>
+              </div>
+
+              <!-- Item 3: Lab Report Uploaded -->
+              <div class="timeline-item">
+                <div class="timeline-dot-icon" style="border-color: var(--status-success); color: var(--status-success);">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v7.31M14 2v7.31M8.5 2h7M14 9.3a6.5 6.5 0 1 1-4 0"></path></svg>
+                </div>
+                <div class="timeline-item-header">
+                  <h4 class="timeline-item-title">Blood test report uploaded</h4>
+                  <span class="timeline-item-time">1 week ago</span>
+                </div>
+                <p class="timeline-item-desc">Complete Blood Count (CBC) and Lipid Profile results uploaded to your health timeline with all normal indices.</p>
+              </div>
+
+              <!-- Item 4: Consultation Completed -->
+              <div class="timeline-item">
+                <div class="timeline-dot-icon" style="border-color: #C45CFF; color: #C45CFF;">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                </div>
+                <div class="timeline-item-header">
+                  <h4 class="timeline-item-title">Consultation completed</h4>
+                  <span class="timeline-item-time">2 weeks ago</span>
+                </div>
+                <p class="timeline-item-desc">Telehealth review for seasonal allergy symptoms and dietary optimization with Dr. Emily Rodriguez.</p>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- 3. Health Journey Progress Stepper -->
+          <section class="health-journey-card" aria-labelledby="health-journey-heading">
+            <div class="section-header-row">
+              <h3 class="section-header-title" id="health-journey-heading">Your Health Journey</h3>
+              <span class="badge badge-info">80% Completed</span>
+            </div>
+
+            <div class="journey-steps-list">
+              <div class="journey-step-row">
+                <div class="journey-step-left">
+                  <div class="journey-check-badge" aria-hidden="true">✓</div>
+                  <span>Profile & Personal Clinical Baseline completed</span>
+                </div>
+                <span style="font-size: 0.72rem; color: var(--text-muted);">Aug 10</span>
+              </div>
+
+              <div class="journey-step-row">
+                <div class="journey-step-left">
+                  <div class="journey-check-badge" aria-hidden="true">✓</div>
+                  <span>AI Comprehensive Health Assessment</span>
+                </div>
+                <span style="font-size: 0.72rem; color: var(--text-muted);">Aug 12</span>
+              </div>
+
+              <div class="journey-step-row">
+                <div class="journey-step-left">
+                  <div class="journey-check-badge" aria-hidden="true">✓</div>
+                  <span>First Specialist Teleconsultation</span>
+                </div>
+                <span style="font-size: 0.72rem; color: var(--text-muted);">Aug 16</span>
+              </div>
+
+              <div class="journey-step-row">
+                <div class="journey-step-left">
+                  <div class="journey-check-badge" aria-hidden="true">✓</div>
+                  <span>Diagnostic Lab Records connected</span>
+                </div>
+                <span style="font-size: 0.72rem; color: var(--text-muted);">Aug 23</span>
+              </div>
+            </div>
+
+            <!-- Next Recommended Action Step -->
+            <div class="journey-next-box">
+              <div class="journey-next-info">
+                <h4>Next Recommended Step</h4>
+                <p>Schedule your next routine cardiovascular checkup.</p>
+              </div>
+              <a href="appointments.html" class="btn btn-primary btn-sm">
+                <span>Book Checkup</span>
+              </a>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- RIGHT COLUMN (0.95fr): AI PROMO, PROFILE & TRUST -->
+        <div class="dashboard-col-right">
+          
+          <!-- 1. Medinexus AI Assistant Promo Card -->
+          <section class="ai-assistant-card" aria-labelledby="ai-card-heading">
+            <div class="ai-card-glow-bg" aria-hidden="true"></div>
+            
+            <div class="ai-card-badge">
+              <span class="status-dot status-dot-cyan status-dot-pulse"></span>
+              Clinical Intelligence
+            </div>
+
+            <h3 class="ai-card-title" id="ai-card-heading">Need help with your health journey?</h3>
+            
+            <p class="ai-card-desc">
+              Get intelligent guidance, discover the right care, and manage your healthcare journey with Medinexus AI Triage.
+            </p>
+
+            <div class="ai-symptom-chips" aria-label="Common Symptom Checks">
+              <button type="button" class="ai-symptom-chip" data-symptom="General Wellness">General Wellness</button>
+              <button type="button" class="ai-symptom-chip" data-symptom="Cardiology Review">Cardiology</button>
+              <button type="button" class="ai-symptom-chip" data-symptom="Skin Guidance">Skin & Allergy</button>
+              <button type="button" class="ai-symptom-chip" data-symptom="Medication Check">Medications</button>
+            </div>
+
+            <a href="ai-assistant.html" class="btn btn-primary" style="margin-top: 4px;">
+              <span>Talk to Medinexus AI →</span>
+            </a>
+          </section>
+
+          <!-- 2. Patient Profile Summary Widget -->
+          <section class="patient-profile-card" aria-labelledby="profile-summary-heading">
+            <div class="profile-card-header">
+              <div class="profile-avatar-lg" aria-hidden="true">AJ</div>
+              <div class="profile-name-group">
+                <h3 id="profile-summary-heading">Alex Johnson</h3>
+                <p>Patient ID: <strong>MN-10284</strong></p>
+              </div>
+            </div>
+
+            <div class="profile-details-grid">
+              <div class="profile-detail-item">
+                <span class="detail-label">Age & Gender</span>
+                <span class="detail-val">24 Yrs • Male</span>
+              </div>
+              <div class="profile-detail-item">
+                <span class="detail-label">Blood Group</span>
+                <span class="detail-val">O Positive (O+)</span>
+              </div>
+              <div class="profile-detail-item">
+                <span class="detail-label">Last Checkup</span>
+                <span class="detail-val">Aug 2026</span>
+              </div>
+              <div class="profile-detail-item">
+                <span class="detail-label">Insurance</span>
+                <span class="detail-val" style="color: var(--accent-cyan);">Shield Gold</span>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 4px; font-size: 0.76rem;">
+              <span style="color: var(--text-muted);">Emergency Contact:</span>
+              <strong style="color: #FFFFFF;">Sarah Johnson (Sister) • +1 (555) 890-1234</strong>
+            </div>
+          </section>
+
+          <!-- 3. Trust / Privacy Indicator Card -->
+          <section class="trust-privacy-card" aria-label="Healthcare Data Trust and Privacy">
+            <div class="trust-shield-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+            <div class="trust-privacy-text">
+              <h4>Your health information stays protected.</h4>
+              <p>Sample clinical telemetry in this demo environment is isolated to your local session.</p>
+            </div>
+          </section>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Interactive Patient Dashboard Controller -->
+  <script type="module" src="js/patient/dashboard.js"></script>
+
+</body>
+</html>

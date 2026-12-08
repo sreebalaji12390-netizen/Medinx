@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Dashboard | Medinexus</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module">
+    import { guardRoute, getCurrentUser, logout } from './js/auth.js';
+
+    // Route Protection: Ensure authenticated doctor
+    if (guardRoute('doctor')) {
+      document.addEventListener('DOMContentLoaded', () => {
+        const user = getCurrentUser();
+        const greeting = document.getElementById('user-greeting');
+        if (greeting && user) {
+          greeting.textContent = `Welcome, ${user.name}`;
+        }
+        const logoutBtn = document.getElementById('btn-logout');
+        if (logoutBtn) {
+          logoutBtn.addEventListener('click', () => logout('login.html'));
+        }
+      });
+    }
+  </script>
+</head>
+<body style="padding: var(--space-8); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; text-align: center;">
+  <div class="card-glass" style="max-width: 500px; width: 100%; padding: var(--space-8);">
+    <span class="badge badge-ai" style="margin-bottom: var(--space-4);">
+      <span class="status-dot status-dot-info"></span>
+      Doctor Clinical Session Active
+    </span>
+    <h1 class="heading-section" id="user-greeting" style="font-size: var(--text-2xl); margin-bottom: var(--space-2);">Doctor Dashboard</h1>
+    <p class="text-body" style="margin-bottom: var(--space-6);">
+      You have successfully authenticated into the Medinexus Doctor Portal. Practice analytics and clinical schedule management will be populated in subsequent phases.
+    </p>
+    <div style="display: flex; gap: var(--space-3); justify-content: center;">
+      <a href="index.html" class="btn btn-secondary">Back to Home</a>
+      <button type="button" class="btn btn-primary" id="btn-logout">Logout</button>
+    </div>
+  </div>
+</body>
+</html>

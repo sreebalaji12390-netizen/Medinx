@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Medinexus Telemedicine — Secure virtual consultations with your healthcare team.">
+  <meta name="theme-color" content="#030914">
+  <title>Telemedicine | Medinexus — Smart Doctor Connect</title>
+
+  <!-- Instant Flash-Free Theme Initialization -->
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('medinexus-theme') || 'dark';
+        if (t === 'system') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/pages/patient.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/modals.css">
+  <link rel="stylesheet" href="css/toast.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/pages/telemedicine.css">
+</head>
+<body>
+
+  <!-- ============================================================ SIDEBAR ============================================================ -->
+  <aside class="app-sidebar" id="app-sidebar" aria-label="Patient Portal Navigation">
+    <button type="button" class="sidebar-close-btn" id="btn-sidebar-close" aria-label="Close navigation drawer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+
+    <div class="sidebar-top">
+      <a href="patient-dashboard.html" class="sidebar-brand" aria-label="Medinexus Dashboard Home">
+        <div class="sidebar-logo-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"></path><circle cx="12" cy="12" r="3" fill="#030712" stroke="none"></circle></svg>
+        </div>
+        <div class="sidebar-brand-text">
+          <span class="sidebar-brand-title">MEDINEXUS</span>
+          <span class="sidebar-brand-subtitle">Smart Doctor Connect</span>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav-section" aria-label="Main Menu">
+        <span class="sidebar-nav-label">Clinical Core</span>
+
+        <a href="patient-dashboard.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span>Dashboard</span>
+          </div>
+        </a>
+
+        <a href="ai-assistant.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path><line x1="8" y1="16" x2="8.01" y2="16"></line><line x1="16" y1="16" x2="16.01" y2="16"></line></svg>
+            <span>Medinexus AI</span>
+          </div>
+        </a>
+
+        <a href="doctors.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <span>Find a Doctor</span>
+          </div>
+        </a>
+
+        <a href="appointments.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <span>Appointments</span>
+          </div>
+        </a>
+
+        <a href="health-timeline.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+            <span>Health Records</span>
+          </div>
+        </a>
+
+        <span class="sidebar-nav-label" style="margin-top:12px;">Care Services</span>
+
+        <a href="prescriptions.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 20.5L3.5 13.5C1.5 11.5 1.5 8.5 3.5 6.5C5.5 4.5 8.5 4.5 10.5 6.5L17.5 13.5C19.5 15.5 19.5 18.5 17.5 20.5C15.5 22.5 12.5 22.5 10.5 20.5Z"></path><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"></line></svg>
+            <span>Prescriptions</span>
+          </div>
+        </a>
+
+        <a href="lab-reports.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.31M14 2v7.31M8.5 2h7M14 9.3a6.5 6.5 0 1 1-4 0"></path></svg>
+            <span>Lab Reports</span>
+          </div>
+        </a>
+
+        <a href="telemedicine.html" class="sidebar-nav-item active" aria-current="page">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+            <span>Telemedicine</span>
+          </div>
+        </a>
+
+        <a href="notifications.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span>Notifications</span>
+          </div>
+          <span class="sidebar-nav-badge">1</span>
+        </a>
+
+        <a href="patient-profile.html" class="sidebar-nav-item">
+          <div class="sidebar-nav-item-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span>Profile</span>
+          </div>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="settings.html" class="sidebar-nav-item">
+        <div class="sidebar-nav-item-content">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>Settings</span>
+        </div>
+      </a>
+      <button type="button" class="sidebar-nav-item sidebar-btn-logout btn-logout-trigger">
+        <div class="sidebar-nav-item-content">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <span>Logout</span>
+        </div>
+      </button>
+    </div>
+  </aside>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+  <!-- ============================================================ MAIN LAYOUT ============================================================ -->
+  <div class="patient-dashboard-layout">
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+      <div class="header-left">
+        <button type="button" class="hamburger-mobile-btn" id="btn-hamburger-menu" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="header-greeting-group">
+          <h1 class="header-greeting-title" style="font-size:1.1rem;">Telemedicine Consultation</h1>
+          <p class="header-greeting-sub">Secure virtual consultations with your clinical care team.</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="header-notif-wrapper">
+          <button type="button" class="header-notif-btn" id="btn-header-notif" aria-label="View notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span class="notif-pulse-dot" aria-hidden="true"></span>
+          </button>
+          <div class="header-notif-dropdown" id="header-notif-dropdown" role="menu">
+            <div class="notif-dropdown-header">
+              <h4>Notifications (1 New)</h4>
+              <a href="notifications.html" style="font-size:11px; color:var(--accent-cyan);">View All</a>
+            </div>
+            <a href="telemedicine.html?id=apt_001" class="notif-dropdown-item">
+              <strong>Consultation Starting Soon</strong>
+              <span>Your video call with Dr. Sarah Wilson starts in 1 hour (10:30 AM).</span>
+            </a>
+          </div>
+        </div>
+        <a href="patient-profile.html" class="header-user-badge" aria-label="Patient Profile">
+          <div class="header-avatar-circle" aria-hidden="true">
+            <span>AJ</span>
+            <span class="header-avatar-online" title="Active"></span>
+          </div>
+          <div class="header-user-info">
+            <span class="header-user-name" id="header-badge-name">Alex Johnson</span>
+            <span class="header-user-id" id="header-badge-id">MN-10284</span>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <!-- ============================================================ MAIN CONTENT ============================================================ -->
+    <main class="tele-main" id="tele-main" role="main">
+
+      <!-- ============================================================
+           VIEW 1: LOBBY & UPCOMING CONSULTATIONS DASHBOARD
+           ============================================================ -->
+      <div class="tele-lobby-wrapper" id="tele-lobby-view">
+
+        <!-- 1. Page Header -->
+        <div class="tele-page-header">
+          <div class="tele-page-title-group">
+            <div class="tele-page-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+            </div>
+            <div>
+              <h2 class="tele-page-title">Telemedicine</h2>
+              <p class="tele-page-subtitle">Secure virtual consultations with your healthcare team.</p>
+            </div>
+          </div>
+          <div class="tele-status-pill" title="Telemedicine service operational">
+            <span class="tele-status-dot" aria-hidden="true"></span>
+            <span id="tele-lobby-connection-status">🟢 Connection Stable</span>
+          </div>
+        </div>
+
+        <!-- 2. Demo Disclaimer Banner -->
+        <div class="tele-demo-banner" role="note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          <span><strong>Demo Mode:</strong> This telemedicine interface is for educational demonstration only and is not a real clinical consultation. Simulated video streams, audio, and consultation notes are provided for pairing and evaluation.</span>
+        </div>
+
+        <!-- 3. Lobby Grid: Hero Card + Sidebar Checklist -->
+        <div class="tele-lobby-grid">
+
+          <!-- Left: Upcoming Consultation Hero Card -->
+          <div class="tele-hero-card" id="tele-hero-card">
+            <div>
+              <div class="tele-hero-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <span>Upcoming Consultation</span>
+              </div>
+
+              <div class="tele-doctor-row">
+                <div class="tele-doc-avatar online" id="hero-doc-avatar" aria-hidden="true">SW</div>
+                <div class="tele-doc-info">
+                  <h3 id="hero-doc-name">Dr. Sarah Wilson</h3>
+                  <p class="tele-doc-spec" id="hero-doc-spec">Cardiology • Medinexus Heart Pavilion</p>
+                  <div class="tele-doc-meta">
+                    <span>★ <strong style="color:var(--text-primary);" id="hero-doc-rating">4.9</strong> (184 reviews)</span>
+                    <span>•</span>
+                    <span id="hero-doc-exp">12 years experience</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tele-meta-grid">
+                <div class="tele-meta-cell">
+                  <span class="label">Date & Time</span>
+                  <span class="val highlight" id="hero-apt-time">Today, 04:00 PM</span>
+                </div>
+                <div class="tele-meta-cell">
+                  <span class="label">Consultation Type</span>
+                  <span class="val">HD Video Call</span>
+                </div>
+                <div class="tele-meta-cell">
+                  <span class="label">Status</span>
+                  <span class="val" style="color:var(--status-success);" id="hero-apt-status">Confirmed</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tele-hero-actions">
+              <button type="button" class="btn-join-call" id="btn-hero-join-call" aria-label="Join video consultation with Dr. Sarah Wilson">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                <span>Join Consultation</span>
+              </button>
+              <button type="button" class="btn-test-device" id="btn-open-device-test" aria-label="Test camera and microphone">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+                <span>Test Audio / Video</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Pre-call Preparation Checklist -->
+          <div class="tele-sidebar-panel">
+            <div class="tele-side-card">
+              <h4 class="tele-side-card-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" color="var(--accent-cyan)"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                Pre-Call Preparation
+              </h4>
+              <div class="tele-checklist-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Camera &amp; microphone permissions ready</span>
+              </div>
+              <div class="tele-checklist-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Recent blood pressure &amp; heart rate telemetry synchronized</span>
+              </div>
+              <div class="tele-checklist-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Prescription list &amp; active medications accessible</span>
+              </div>
+              <div class="tele-checklist-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Quiet environment with adequate lighting</span>
+              </div>
+            </div>
+
+            <!-- Patient Quick Info Card -->
+            <div class="tele-side-card">
+              <h4 class="tele-side-card-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" color="#9C7BFF"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                Patient Details
+              </h4>
+              <div style="font-size:0.8rem; color:var(--text-secondary); display:flex; flex-direction:column; gap:6px;">
+                <div><strong>Patient:</strong> Alex Johnson (MN-10284)</div>
+                <div><strong>Age / Blood:</strong> 24 yrs • O+ Positive</div>
+                <div><strong>Condition:</strong> Hypertension (Stage 1 - Controlled)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Quick Features 3-Card Strip -->
+        <div class="tele-features-strip">
+          <div class="tele-feature-box">
+            <div class="tele-feature-icon cyan" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </div>
+            <div>
+              <h4 class="tele-feature-title">End-to-End Encrypted</h4>
+              <p class="tele-feature-desc">HIPAA &amp; GDPR compliant secure consultation pipeline</p>
+            </div>
+          </div>
+
+          <div class="tele-feature-box">
+            <div class="tele-feature-icon purple" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+            </div>
+            <div>
+              <h4 class="tele-feature-title">Simulated HD Video</h4>
+              <p class="tele-feature-desc">High-clarity video &amp; noise suppression demo engine</p>
+            </div>
+          </div>
+
+          <div class="tele-feature-box">
+            <div class="tele-feature-icon green" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            </div>
+            <div>
+              <h4 class="tele-feature-title">Live Notes &amp; Chat</h4>
+              <p class="tele-feature-desc">Interactive symptom logger &amp; instant PDF summary export</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Consultation History Section -->
+        <div class="tele-history-section">
+          <h3 class="tele-section-heading">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" color="var(--accent-cyan)"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            Previous Consultations
+          </h3>
+
+          <div class="tele-history-list" id="tele-history-container">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ============================================================
+           VIEW 2: LIVE TELEMEDICINE CONSULTATION ROOM
+           ============================================================ -->
+      <div class="tele-room-wrapper" id="tele-room-view">
+
+        <!-- Top Session Status Bar -->
+        <div class="tele-room-topbar">
+          <div class="tele-room-doc-badge">
+            <div class="tele-doc-avatar av-cyan" style="width:38px; height:38px; font-size:0.9rem;" id="room-doc-avatar">SW</div>
+            <div>
+              <h3 class="tele-room-doc-name" id="room-doc-name">Dr. Sarah Wilson</h3>
+              <span class="tele-room-doc-spec" id="room-doc-spec">Cardiology • Telemedicine Video Room</span>
+            </div>
+          </div>
+
+          <div class="tele-session-indicators">
+            <div class="tele-timer-pill" id="tele-live-timer" title="Consultation duration">
+              <span class="tele-rec-dot" aria-hidden="true"></span>
+              <span id="tele-timer-text">00:00</span>
+            </div>
+            <div class="tele-conn-pill" id="tele-conn-badge">
+              <span>🟢</span>
+              <span id="tele-conn-text">Connected (24ms)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage Grid: Main Doctor Video + Expandable Side Panel -->
+        <div class="tele-stage-grid" id="tele-stage-grid">
+
+          <!-- Left: Main Video Stage -->
+          <div class="tele-video-stage" id="tele-video-stage">
+
+            <!-- Simulated Doctor Video -->
+            <div class="tele-sim-doctor-view" id="tele-doctor-sim-screen">
+              <div class="tele-sim-doc-avatar-wrap">
+                <div class="tele-sim-audio-wave w1" id="audio-wave-1"></div>
+                <div class="tele-sim-audio-wave w2" id="audio-wave-2"></div>
+                <div class="tele-sim-doc-avatar" id="room-sim-avatar">SW</div>
+              </div>
+              <h3 class="tele-sim-doc-label" id="room-sim-name">Dr. Sarah Wilson, MD</h3>
+              <div class="tele-sim-doc-status">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path></svg>
+                <span>Speaking • Audio Wave Active</span>
+              </div>
+            </div>
+
+            <!-- Demo Watermark -->
+            <div class="tele-stage-watermark">
+              <span class="tele-watermark-dot"></span>
+              <span>DEMO CONSULTATION • Secure Session</span>
+            </div>
+
+            <!-- Fullscreen Toggle Button -->
+            <button type="button" class="tele-stage-fullscreen-btn" id="btn-toggle-fullscreen" aria-label="Toggle fullscreen video">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+            </button>
+
+            <!-- Picture-in-Picture Patient Preview -->
+            <div class="tele-pip-patient" id="tele-pip-patient" aria-label="Patient video preview">
+              <video class="tele-pip-video" id="tele-patient-webcam" autoplay playsinline muted></video>
+              <div class="tele-pip-avatar-fallback" id="tele-patient-fallback">
+                <div class="tele-pip-avatar-circle">AJ</div>
+                <span style="font-size:0.65rem; color:var(--text-muted);">Patient Feed</span>
+              </div>
+              <span class="tele-pip-name-tag">You (Alex)</span>
+              <span class="tele-pip-cam-indicator" id="tele-pip-cam-dot" title="Camera Active"></span>
+            </div>
+
+          </div>
+
+          <!-- Right: Side Panel (Chat / Notes / Patient Info) -->
+          <div class="tele-side-dock" id="tele-side-dock">
+            <!-- Tabs -->
+            <div class="tele-side-tabs" role="tablist">
+              <button type="button" class="tele-tab-btn active" id="tab-btn-chat" data-tab="chat" role="tab" aria-selected="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span>Chat</span>
+                <span class="tele-tab-badge" id="chat-tab-badge">Demo</span>
+              </button>
+              <button type="button" class="tele-tab-btn" id="tab-btn-notes" data-tab="notes" role="tab" aria-selected="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                <span>Notes</span>
+              </button>
+              <button type="button" class="tele-tab-btn" id="tab-btn-info" data-tab="info" role="tab" aria-selected="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                <span>Info</span>
+              </button>
+            </div>
+
+            <!-- Tab 1: Chat Feed -->
+            <div class="tele-tab-content active" id="tab-content-chat" role="tabpanel">
+              <div class="tele-chat-feed" id="tele-chat-feed">
+                <!-- Messages populated by JS -->
+              </div>
+
+              <!-- Quick prompt pills -->
+              <div class="tele-quick-prompts" aria-label="Suggested patient questions">
+                <button type="button" class="tele-prompt-chip" data-text="I've had a mild headache since yesterday.">Headache symptom</button>
+                <button type="button" class="tele-prompt-chip" data-text="Can you review my recent Lipid Profile results?">Review Lab Results</button>
+                <button type="button" class="tele-prompt-chip" data-text="Are there any side effects with my current Atorvastatin dose?">Medication inquiry</button>
+                <button type="button" class="tele-prompt-chip" data-text="When should we schedule our next check-up?">Next appointment</button>
+              </div>
+
+              <!-- Input Form -->
+              <form class="tele-chat-input-bar" id="tele-chat-form">
+                <input
+                  type="text"
+                  class="tele-chat-input"
+                  id="tele-chat-input"
+                  placeholder="Type a message to the doctor…"
+                  autocomplete="off"
+                  aria-label="Message to doctor"
+                >
+                <button type="submit" class="tele-chat-send-btn" id="btn-send-chat" aria-label="Send message">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+              </form>
+            </div>
+
+            <!-- Tab 2: Notes -->
+            <div class="tele-tab-content" id="tab-content-notes" role="tabpanel">
+              <div class="tele-notes-box">
+                <span class="tele-notes-label">Personal Consultation Notes</span>
+                <textarea
+                  class="tele-notes-textarea"
+                  id="tele-notes-input"
+                  placeholder="Note down symptoms, doctor advice, questions, or medication changes here. Notes will be saved and included in your summary download."
+                  aria-label="Consultation notes"
+                ></textarea>
+                <button type="button" class="btn-save-notes" id="btn-save-notes">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                  <span>Save Notes</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Tab 3: Clinical Info -->
+            <div class="tele-tab-content" id="tab-content-info" role="tabpanel">
+              <div class="tele-info-item">
+                <div class="tele-info-label">Doctor</div>
+                <div class="tele-info-val" id="info-tab-doc-name">Dr. Sarah Wilson, MD</div>
+              </div>
+              <div class="tele-info-item">
+                <div class="tele-info-label">Specialty &amp; Clinic</div>
+                <div class="tele-info-val" id="info-tab-doc-spec">Cardiology • Medinexus Heart Pavilion</div>
+              </div>
+              <div class="tele-info-item">
+                <div class="tele-info-label">Patient</div>
+                <div class="tele-info-val">Alex Johnson (MN-10284, Age 24, O+)</div>
+              </div>
+              <div class="tele-info-item">
+                <div class="tele-info-label">Primary Diagnosis</div>
+                <div class="tele-info-val">Hypertension (Stage 1 - Controlled)</div>
+              </div>
+              <div class="tele-info-item">
+                <div class="tele-info-label">Active Prescriptions</div>
+                <div class="tele-info-val">Atorvastatin 20mg • Metformin 500mg • Vitamin D3</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Bottom Consultation Control Dock -->
+        <div class="tele-control-dock" role="toolbar" aria-label="Consultation controls">
+
+          <!-- 1. Microphone Toggle -->
+          <button type="button" class="tele-ctrl-btn active" id="btn-ctrl-mic" aria-label="Mute or unmute microphone" title="Microphone: Active (Click to mute)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="icon-mic-on"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+            <span id="label-ctrl-mic">Mic ON</span>
+          </button>
+
+          <!-- 2. Camera Toggle -->
+          <button type="button" class="tele-ctrl-btn active" id="btn-ctrl-cam" aria-label="Turn camera on or off" title="Camera: Active (Click to turn off)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="icon-cam-on"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+            <span id="label-ctrl-cam">Cam ON</span>
+          </button>
+
+          <!-- 3. Speaker Toggle -->
+          <button type="button" class="tele-ctrl-btn active" id="btn-ctrl-speaker" aria-label="Toggle speaker audio" title="Speaker: Active">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            <span id="label-ctrl-speaker">Speaker</span>
+          </button>
+
+          <!-- 4. Chat Toggle -->
+          <button type="button" class="tele-ctrl-btn active" id="btn-ctrl-chat" aria-label="Toggle chat side panel">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <span>Chat</span>
+          </button>
+
+          <!-- 5. Notes Toggle -->
+          <button type="button" class="tele-ctrl-btn" id="btn-ctrl-notes" aria-label="Toggle consultation notes panel">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+            <span>Notes</span>
+          </button>
+
+          <!-- 6. Settings Toggle -->
+          <button type="button" class="tele-ctrl-btn" id="btn-ctrl-settings" aria-label="Open video/audio device settings">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            <span>Settings</span>
+          </button>
+
+          <!-- 7. End Call Button -->
+          <button type="button" class="tele-ctrl-btn end-call" id="btn-ctrl-end-call" aria-label="End consultation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-6-6 19.8 19.8 0 0 1-3.12-8.68A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"></path><line x1="23" y1="1" x2="1" y2="23"></line></svg>
+            <span>End Call</span>
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- ============================================================
+           VIEW 3: POST-CONSULTATION SUMMARY CARD
+           ============================================================ -->
+      <div class="tele-summary-wrapper" id="tele-summary-view">
+        <div class="tele-summary-card">
+
+          <div class="tele-summary-header">
+            <div class="tele-summary-icon-box" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <div>
+              <h3 class="tele-summary-title">Consultation Completed</h3>
+              <p class="tele-summary-sub">Your telemedicine session has concluded. A clinical record has been generated below.</p>
+            </div>
+          </div>
+
+          <!-- Summary Metrics Grid -->
+          <div class="tele-sum-grid">
+            <div class="tele-sum-cell">
+              <div class="lbl">Doctor</div>
+              <div class="v" id="sum-doc-name">Dr. Sarah Wilson</div>
+            </div>
+            <div class="tele-sum-cell">
+              <div class="lbl">Specialty</div>
+              <div class="v" id="sum-doc-spec">Cardiology</div>
+            </div>
+            <div class="tele-sum-cell">
+              <div class="lbl">Date &amp; Time</div>
+              <div class="v" id="sum-date-time">Today • 04:00 PM</div>
+            </div>
+            <div class="tele-sum-cell">
+              <div class="lbl">Call Duration</div>
+              <div class="v cyan" id="sum-duration">15 mins 24 secs</div>
+            </div>
+          </div>
+
+          <!-- Key Discussion Points -->
+          <div class="tele-sum-block">
+            <h4 class="tele-sum-block-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" color="var(--accent-cyan)"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+              Key Discussion &amp; Assessment
+            </h4>
+            <ul class="tele-sum-list">
+              <li>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Reviewed resting vitals telemetry: Heart rate 72 bpm, BP 122/80 mmHg (controlled).</span>
+              </li>
+              <li>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Addressed patient inquiry regarding evening fatigue and exercise tolerance.</span>
+              </li>
+              <li>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Confirmed tolerance of Atorvastatin 20mg with no myopathy or muscle discomfort reported.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Doctor's Recommendations -->
+          <div class="tele-sum-block">
+            <h4 class="tele-sum-block-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" color="var(--status-success)"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              Doctor's Recommendations &amp; Next Steps
+            </h4>
+            <ul class="tele-sum-list">
+              <li>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Maintain daily Atorvastatin 20mg oral regimen at bedtime.</span>
+              </li>
+              <li>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Log blood pressure twice weekly in Medinexus patient portal.</span>
+              </li>
+              <li>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Follow-up video consultation recommended in 3 months.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Patient Notes Captured in session -->
+          <div class="tele-sum-block" id="tele-sum-notes-section">
+            <h4 class="tele-sum-block-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" color="#9C7BFF"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+              Your Session Notes
+            </h4>
+            <div class="tele-sum-notes-box" id="tele-sum-notes-content">No specific notes entered during this consultation session.</div>
+          </div>
+
+          <!-- Actions -->
+          <div class="tele-summary-actions">
+            <button type="button" class="btn-download-sum" id="btn-download-consultation-summary" aria-label="Download Consultation Summary PDF">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span>Download Summary (PDF)</span>
+            </button>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn-modal-close" id="btn-back-to-telemedicine">Back to Telemedicine</button>
+              <a href="appointments.html" class="btn-modal-close" style="text-decoration:none;">View Appointments</a>
+              <a href="patient-dashboard.html" class="btn-modal-close" style="text-decoration:none;">Dashboard</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ============================================================
+       MODAL 1: END CONSULTATION CONFIRMATION DIALOG
+       ============================================================ -->
+  <div class="appt-modal-backdrop" id="modal-end-call-backdrop" role="dialog" aria-modal="true" aria-labelledby="end-call-modal-title" aria-hidden="true">
+    <div class="tele-modal" role="document">
+      <div class="tele-modal-icon-danger" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-6-6 19.8 19.8 0 0 1-3.12-8.68A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"></path><line x1="23" y1="1" x2="1" y2="23"></line></svg>
+      </div>
+      <h3 class="tele-modal-title" id="end-call-modal-title">End Consultation?</h3>
+      <p class="tele-modal-desc">Are you sure you want to end this consultation? Your consultation duration and doctor summary will be generated.</p>
+      <div class="tele-modal-actions">
+        <button type="button" class="btn-modal-close" id="btn-cancel-end-call">Cancel</button>
+        <button type="button" class="btn-end-confirm" id="btn-confirm-end-call">End Consultation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL 2: DEVICE TEST & SETTINGS DIALOG
+       ============================================================ -->
+  <div class="appt-modal-backdrop" id="modal-device-test-backdrop" role="dialog" aria-modal="true" aria-labelledby="device-test-modal-title" aria-hidden="true">
+    <div class="tele-device-modal" role="document">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+        <h3 class="tele-modal-title" style="margin:0;" id="device-test-modal-title">Audio &amp; Video Device Check</h3>
+        <button type="button" class="rx-modal-close-btn" id="btn-close-device-test" aria-label="Close settings">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="tele-device-row">
+        <div class="tele-device-info">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+          <div>
+            <div style="font-size:0.85rem; font-weight:600; color:var(--text-primary);">Microphone Input</div>
+            <div style="font-size:0.72rem; color:var(--status-success);">Default System Microphone (Active)</div>
+          </div>
+        </div>
+        <span class="tele-conn-pill" style="font-size:0.68rem;">Ready</span>
+      </div>
+
+      <div class="tele-device-row">
+        <div class="tele-device-info">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+          <div>
+            <div style="font-size:0.85rem; font-weight:600; color:var(--text-primary);">Camera Feed</div>
+            <div style="font-size:0.72rem; color:var(--status-success);">HD Webcam / Virtual Avatar Fallback</div>
+          </div>
+        </div>
+        <span class="tele-conn-pill" style="font-size:0.68rem;">Ready</span>
+      </div>
+
+      <div class="tele-device-row">
+        <div class="tele-device-info">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          <div>
+            <div style="font-size:0.85rem; font-weight:600; color:var(--text-primary);">Speaker / Audio Output</div>
+            <div style="font-size:0.72rem; color:var(--status-success);">Stereo Audio Stream (Connected)</div>
+          </div>
+        </div>
+        <span class="tele-conn-pill" style="font-size:0.68rem;">Ready</span>
+      </div>
+
+      <div style="margin-top:20px; display:flex; justify-content:flex-end;">
+        <button type="button" class="btn-modal-close" id="btn-done-device-test">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ES6 Controller -->
+  <script type="module" src="js/patient/telemedicine.js"></script>
+</body>
+</html>
